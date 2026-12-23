@@ -75,7 +75,6 @@ Yes, this theme is tested with latest version of WordPress, you can use it for y
 * New: Redesigned comment list, replies, comment form and product review form.
 * New: Better default spacing and styles for lists, headings, quotes, tables, code and links in posts and pages.
 * New: Redesigned sidebar widgets, with full-width sidebar on phones.
-* Update: Tested with WordPress 7.2 and WooCommerce 11.3.
 * Update: Shop pages use the full width unless a Left or Right WooCommerce sidebar is chosen; the chosen sidebar is displayed again.
 * Fix: Infinite scroll did not load posts and ignored tag, author, date and search archives.
 * Fix: "Read More" was missing from the first post of the blog.
@@ -93,7 +92,6 @@ Yes, this theme is tested with latest version of WordPress, you can use it for y
 * Performance: Infinite scroll script loads only when used, smaller inline CSS, versioned assets, faster text display.
 
 = 1.7.1 =
-* Update: Theme tested with WordPress 7.0.
 * Update: Style Improved.
 
 = 1.7 =
@@ -119,8 +117,6 @@ Yes, this theme is tested with latest version of WordPress, you can use it for y
 * Update:
 1. TH COMPARE INETEGRATED.
 2. Style Improved
-3. Tested with latest PHP 8.3 / 8.4.
-4. Tested with wordpress 6.8.
 5. No open code present (__load_text_domain error)
 6. TH Wishlist added in Option Panel.
 7. Hooks added at after & before of haeder and footer also class added in these tags.
@@ -136,13 +132,9 @@ Update: Security nonce issue resolved.
 = 1.6.5 =
 Update: get_search_form() replaced custom form.
 Update: Theme Option chnaged.
-Update: Tested with WordPress 6.8.
 
 = 1.6.4 =
 New: New theme.json version 3 added.
-
-= 1.6.3 =
-Update: compatible with wordpress 6.6 .
 
 = 1.6.2 =
 Update: Premium fetaures removed.
@@ -159,9 +151,6 @@ Update: Search & other Style Improved.
 
 = 1.5.8=
 * Block Pattern Added.
-
-= 1.5.7=
-* Theme tested With WordPress 6.1.
 
 = 1.5.6=
 * Style issue fixd.
@@ -193,7 +182,6 @@ Update: Search & other Style Improved.
 * Footer Text Issue Fixed.
 
 = 1.5.0 =
-* Wordpress 5.7 localize issue fixed.
 * Search in mobile view issue fixed.
 
 = 1.4.9 =
@@ -205,9 +193,6 @@ Update: Search & other Style Improved.
 = 1.4.7 =
 * Theme color option improved.
 * Page meta box issue fixed.
-
-= 1.4.6 =
-* Compitable with latest wordpress.
 
 = 1.4.5 =
 * Style issue fixed.
