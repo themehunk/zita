@@ -2,8 +2,8 @@
 Contributors: ThemeHunk
 Tags: two-columns, right-sidebar, block-patterns, custom-menu, custom-background, editor-style, translation-ready, full-width-template, flexible-header, sticky-post, theme-options, one-column, e-commerce, blog, photography, threaded-comments, custom-colors
 Requires at least: 5.0
-Tested up to: 7.0
-Stable tag: 1.7.1
+Tested up to: 7.2
+Stable tag: 1.8.0
 License: GPLv3 or later
 License URL: https://www.gnu.org/licenses/gpl-3.0.en.html
 
@@ -68,6 +68,29 @@ Yes our theme supports builder
 Yes, this theme is tested with latest version of WordPress, you can use it for your site.
 
 == Changelog ==
+
+= 1.8.0 =
+* New: Block editor color palette and wide width follow the Customizer colors and container width.
+* New: Block editor uses the theme fonts and Customizer text, title and link colors.
+* New: Redesigned comment list, replies, comment form and product review form.
+* New: Better default spacing and styles for lists, headings, quotes, tables, code and links in posts and pages.
+* New: Redesigned sidebar widgets, with full-width sidebar on phones.
+* Update: Tested with WordPress 7.2 and WooCommerce 11.3.
+* Update: Shop pages use the full width unless a Left or Right WooCommerce sidebar is chosen; the chosen sidebar is displayed again.
+* Fix: Infinite scroll did not load posts and ignored tag, author, date and search archives.
+* Fix: "Read More" was missing from the first post of the blog.
+* Fix: Header search form was printed outside its search button.
+* Fix: Empty grey banner on 404 and empty result pages when the page header is off.
+* Fix: Blank duplicate block patterns in the inserter.
+* Fix: Translations bundled with the theme were not loaded.
+* Fix: Related posts by tag, container width style, sticky header spacing and unclosed page wrapper.
+* Fix: Removed shop widgets came back, and WooCommerce widget settings could be overwritten.
+* Fix: "Home Page Activated" was shown before a home page was set.
+* Fix: Quantity buttons now notify WooCommerce and extensions, and respect decimal steps.
+* Security: Plugin installer checks capabilities and only accepts the theme's own plugins.
+* Security: Page settings are sanitized before they are saved.
+* Accessibility: Labels for menu, search, quantity and social buttons, visible keyboard focus, one main heading per page.
+* Performance: Infinite scroll script loads only when used, smaller inline CSS, versioned assets, faster text display.
 
 = 1.7.1 =
 * Update: Theme tested with WordPress 7.0.

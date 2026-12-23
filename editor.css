@@ -1,0 +1,48 @@
+/* Block editor canvas: mirrors the front-end typography in style.css. */
+@font-face {
+  font-family: 'WorkSans-Medium';
+  src: url('third-party/fonts/WorkSans-Medium.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Nunito-Medium';
+  src: url('third-party/fonts/Nunito-Medium.ttf') format('truetype');
+  font-display: swap;
+}
+body {
+  color: #333;
+  font-family: 'Nunito-Medium', sans-serif;
+  font-weight: 500;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.editor-post-title {
+  font-family: 'WorkSans-Medium', sans-serif;
+  font-weight: 500;
+}
+p strong,
+li strong {
+  font-family: inherit;
+  font-weight: 700;
+}
+.wp-block-list {
+  padding-inline-start: 26px;
+}
+.wp-block-list li {
+  line-height: 1.75;
+  margin-bottom: 8px;
+}
+.wp-block-list li::marker {
+  color: var(--wp--preset--color--zita-primary, #006799);
+}
+.wp-block-quote:not(.is-style-plain) {
+  background: rgba(0, 0, 0, 0.025);
+  border: 0;
+  border-inline-start: 4px solid var(--wp--preset--color--zita-primary, #006799);
+  font-style: italic;
+  padding: 20px 24px;
+}

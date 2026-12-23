@@ -168,8 +168,7 @@ background:transparent;
     $zita_style .= ".main-header-bar{border-bottom-width:{$zita_main_hdr_botm_brd}px;}.main-header-bar{border-bottom-color:{$zita_main_brdr_clr}}";
 	//container
 	  $zita_conatiner_width  = get_theme_mod('zita_conatiner_width');
-    $zita_style.="header .container,#container.site-
-    container,footer .container,#content #container,#content.site-content.boxed #container,
+    $zita_style.="header .container,#container.site-container,footer .container,#content #container,#content.site-content.boxed #container,
 #content.site-content.contentbox #container,
 #content.site-content.fullwidthcontained #container{max-width:{$zita_conatiner_width}px;}";
     //header fullwidth

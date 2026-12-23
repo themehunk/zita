@@ -20,7 +20,7 @@
 			<div class="post-img-wrapper">
 		    <div class="post-img">
 		    <?php echo apply_filters( 'zita_post_date_box','');?>
-			<a href="<?php the_permalink() ?>"> <?php the_post_thumbnail('post_thumbnail_loop'); ?></a>
+			<a href="<?php the_permalink(); ?>" aria-label="<?php the_title_attribute(); ?>"> <?php the_post_thumbnail('post_thumbnail_loop'); ?></a>
 			</div>
 	        </div>
 			<?php }else{

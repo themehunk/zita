@@ -218,7 +218,7 @@ class Zita_WP_Customizer_Range_Value_Control extends WP_Customize_Control {
  */
 function zita_sanitize_range_value( $input ) {
 	if ( zita_is_json( $input ) ) {
-		$range_value            = json_decode( $input, true );
+		$range_value            = array_merge( array( 'desktop' => '', 'tablet' => '', 'mobile' => '' ), json_decode( $input, true ) );
 		$range_value['desktop'] = ! empty( $range_value['desktop'] ) || $range_value['desktop'] === '0' ? floatval( $range_value['desktop'] ) : '';
 		$range_value['tablet']  = ! empty( $range_value['tablet'] ) || $range_value['tablet'] === '0' ? floatval( $range_value['tablet'] ) : '';
 		$range_value['mobile']  = ! empty( $range_value['mobile'] ) || $range_value['mobile'] === '0' ? floatval( $range_value['mobile'] ) : '';

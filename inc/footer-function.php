@@ -96,12 +96,12 @@ if ( has_nav_menu('zita-abv-footer-menu' ) ) {?>
 <?php 
  zita_avove_footer_nav_menu();
  }else{?>
-<a href="<?php echo esc_url( admin_url( 'nav-menus.php' ) ); ?>"><?php esc_html_e( 'Assign footer menu', 'zita' );?></a>
+<?php zita_admin_prompt( 'nav-menus.php', __( 'Assign footer menu', 'zita' ) ); ?>
  <?php }
 }
 elseif($content=='search'){?>
 <div class="searchfrom">
-<a href="#" class="search-btn"><i class="fa fa-search"></i></a>
+<a href="#" class="search-btn" role="button" aria-expanded="false" aria-label="<?php esc_attr_e( 'Search', 'zita' ); ?>"><i class="fa fa-search" aria-hidden="true"></i></a>
 <?php get_search_form();?>
 </div>
 <?php }elseif($content=='widget'){?>
@@ -109,7 +109,7 @@ elseif($content=='search'){?>
     <?php if( is_active_sidebar('footer-top-first' ) ){
     dynamic_sidebar('footer-top-first' );
      }else{?>
-     	<a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Add Widget', 'zita' );?></a>
+     	<?php zita_admin_prompt( 'widgets.php', __( 'Add Widget', 'zita' ) ); ?>
      <?php }?>
  </div>
 <?php }elseif($content=='social'){?>
@@ -135,12 +135,12 @@ function zita_top_footer_conetnt_col2($content){ ?>
 <?php 
   zita_avove_footer_nav_menu();
  }else{?>
-<a href="<?php echo esc_url( admin_url( 'nav-menus.php' ) ); ?>"><?php esc_html_e( 'Assign footer menu', 'zita' );?></a>
+<?php zita_admin_prompt( 'nav-menus.php', __( 'Assign footer menu', 'zita' ) ); ?>
  <?php }
 }
 elseif($content=='search'){?>
 <div class="searchfrom">
-<a href="#" class="search-btn"><i class="fa fa-search"></i></a>
+<a href="#" class="search-btn" role="button" aria-expanded="false" aria-label="<?php esc_attr_e( 'Search', 'zita' ); ?>"><i class="fa fa-search" aria-hidden="true"></i></a>
 <?php get_search_form();?>
 </div>
 <?php }elseif($content=='widget'){?>
@@ -148,7 +148,7 @@ elseif($content=='search'){?>
     <?php if( is_active_sidebar('footer-top-second' ) ){
     dynamic_sidebar('footer-top-second' );
      }else{?>
-     	<a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Add Widget', 'zita' );?></a>
+     	<?php zita_admin_prompt( 'widgets.php', __( 'Add Widget', 'zita' ) ); ?>
      <?php }?>
      </div>
 <?php }elseif($content=='social'){?>
@@ -174,12 +174,12 @@ function zita_top_footer_conetnt_col3($content){?>
 <?php 
   zita_avove_footer_nav_menu();
  } else { ?>
-<a href="<?php echo esc_url( admin_url( 'nav-menus.php' ) ); ?>"><?php esc_html_e( 'Assign footer menu', 'zita' );?></a>
+<?php zita_admin_prompt( 'nav-menus.php', __( 'Assign footer menu', 'zita' ) ); ?>
 <?php }
 }
 elseif($content=='search'){?>
 <div class="searchfrom">
-<a href="#" class="search-btn"><i class="fa fa-search"></i></a>
+<a href="#" class="search-btn" role="button" aria-expanded="false" aria-label="<?php esc_attr_e( 'Search', 'zita' ); ?>"><i class="fa fa-search" aria-hidden="true"></i></a>
 <?php get_search_form();?>
 </div>
 <?php }elseif($content=='widget'){?>
@@ -187,7 +187,7 @@ elseif($content=='search'){?>
     <?php if( is_active_sidebar('footer-top-third' ) ){
     dynamic_sidebar('footer-top-third' );
      }else{?>
-     	<a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Add Widget', 'zita' );?></a>
+     	<?php zita_admin_prompt( 'widgets.php', __( 'Add Widget', 'zita' ) ); ?>
      <?php }?>
      </div>
 <?php }elseif($content=='social'){?>
@@ -286,12 +286,12 @@ function zita_bottom_footer_conetnt_col1($content){ ?>
 <?php 
   zita_bottom_footer_nav_menu();
  }else{?>
-<a href="<?php echo esc_url( admin_url( 'nav-menus.php' ) ); ?>"><?php esc_html_e( 'Assign footer menu', 'zita' );?></a>
+<?php zita_admin_prompt( 'nav-menus.php', __( 'Assign footer menu', 'zita' ) ); ?>
  <?php }
 }
 elseif($content=='search'){?>
 <div class="searchfrom">
-<a href="#" class="search-btn"><i class="fa fa-search"></i></a>
+<a href="#" class="search-btn" role="button" aria-expanded="false" aria-label="<?php esc_attr_e( 'Search', 'zita' ); ?>"><i class="fa fa-search" aria-hidden="true"></i></a>
 <?php get_search_form();?>
 </div>
 <?php }elseif($content=='widget'){?>
@@ -299,7 +299,7 @@ elseif($content=='search'){?>
     <?php if( is_active_sidebar('footer-bottom-first' ) ){
     dynamic_sidebar('footer-bottom-first' );
      } else { ?>
-      <a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Add Widget', 'zita' );?></a>
+      <?php zita_admin_prompt( 'widgets.php', __( 'Add Widget', 'zita' ) ); ?>
      <?php }?>
      </div>
 <?php }elseif($content=='social'){?>
@@ -335,12 +335,12 @@ function zita_bottom_footer_conetnt_col2($content){ ?>
 <?php 
   zita_bottom_footer_nav_menu();
  }else{?>
-<a href="<?php echo esc_url( admin_url( 'nav-menus.php' ) ); ?>"><?php esc_html_e( 'Assign footer menu', 'zita' );?></a>
+<?php zita_admin_prompt( 'nav-menus.php', __( 'Assign footer menu', 'zita' ) ); ?>
  <?php }
 }
 elseif($content=='search'){?>
 <div class="searchfrom">
-<a href="#" class="search-btn"><i class="fa fa-search"></i></a>
+<a href="#" class="search-btn" role="button" aria-expanded="false" aria-label="<?php esc_attr_e( 'Search', 'zita' ); ?>"><i class="fa fa-search" aria-hidden="true"></i></a>
 <?php get_search_form();?>
 </div>
 <?php }elseif($content=='widget'){?>
@@ -348,7 +348,7 @@ elseif($content=='search'){?>
     <?php if( is_active_sidebar('footer-bottom-second')){
     dynamic_sidebar('footer-bottom-second');
           }else{ ?>
-      <a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Add Widget', 'zita' );?></a>
+      <?php zita_admin_prompt( 'widgets.php', __( 'Add Widget', 'zita' ) ); ?>
         <?php } ?>
   </div>
 <?php }elseif($content=='social'){?>
@@ -374,12 +374,12 @@ function zita_bottom_footer_conetnt_col3($content){ ?>
 <?php 
   zita_bottom_footer_nav_menu();
  }else{?>
-<a href="<?php echo esc_url( admin_url( 'nav-menus.php' ) ); ?>"><?php esc_html_e( 'Assign footer menu', 'zita' );?></a>
+<?php zita_admin_prompt( 'nav-menus.php', __( 'Assign footer menu', 'zita' ) ); ?>
  <?php }
 }
 elseif($content=='search'){?>
 <div class="searchfrom">
-<a href="#" class="search-btn"><i class="fa fa-search"></i></a>
+<a href="#" class="search-btn" role="button" aria-expanded="false" aria-label="<?php esc_attr_e( 'Search', 'zita' ); ?>"><i class="fa fa-search" aria-hidden="true"></i></a>
 <?php get_search_form();?>
 </div>
 <?php }elseif($content=='widget'){?>
@@ -387,7 +387,7 @@ elseif($content=='search'){?>
     <?php if( is_active_sidebar('footer-bottom-third')){
     dynamic_sidebar('footer-bottom-third');
           }else{ ?>
-      <a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Add Widget', 'zita' );?></a>
+      <?php zita_admin_prompt( 'widgets.php', __( 'Add Widget', 'zita' ) ); ?>
         <?php } ?>
   </div>
 <?php }elseif($content=='social'){?>
@@ -423,7 +423,7 @@ $any_footer_widget_active = is_active_sidebar('footer-1')
 		             	<?php if( is_active_sidebar('footer-1' ) ){
                                        dynamic_sidebar('footer-1' );
                              }elseif(is_customize_preview()){?>
-     	                     <a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Add Widget', 'zita' );?></a>
+     	                     <?php zita_admin_prompt( 'widgets.php', __( 'Add Widget', 'zita' ) ); ?>
                           <?php }?>
                       </div>
                       <?php elseif($zita_bottom_footer_widget_layout=='ft-wgt-two'): ?>
@@ -431,13 +431,13 @@ $any_footer_widget_active = is_active_sidebar('footer-1')
 		             	<?php if( is_active_sidebar('footer-1' ) ){
                                        dynamic_sidebar('footer-1' );
                              }elseif(is_customize_preview()){?>
-     	                     <a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Add Widget', 'zita' );?></a>
+     	                     <?php zita_admin_prompt( 'widgets.php', __( 'Add Widget', 'zita' ) ); ?>
                           <?php }?>
                       </div>
 		             <div class="widget-footer-col2"><?php if( is_active_sidebar('footer-2' ) ){
                                        dynamic_sidebar('footer-2' );
                              }elseif(is_customize_preview()){?>
-     	                     <a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Add Widget', 'zita' );?></a>
+     	                     <?php zita_admin_prompt( 'widgets.php', __( 'Add Widget', 'zita' ) ); ?>
                           <?php }?>
                       </div>
                       <?php elseif($zita_bottom_footer_widget_layout=='ft-wgt-three'): ?>
@@ -445,19 +445,19 @@ $any_footer_widget_active = is_active_sidebar('footer-1')
 		             	<?php if( is_active_sidebar('footer-1' ) ){
                                        dynamic_sidebar('footer-1' );
                              }elseif(is_customize_preview()){?>
-     	                     <a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Add Widget', 'zita' );?></a>
+     	                     <?php zita_admin_prompt( 'widgets.php', __( 'Add Widget', 'zita' ) ); ?>
                           <?php }?>
                       </div>
 		             <div class="widget-footer-col2"><?php if( is_active_sidebar('footer-2' ) ){
                                        dynamic_sidebar('footer-2' );
                              }elseif(is_customize_preview()){?>
-     	                     <a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Add Widget', 'zita' );?></a>
+     	                     <?php zita_admin_prompt( 'widgets.php', __( 'Add Widget', 'zita' ) ); ?>
                           <?php }?>
                       </div>
 		             <div class="widget-footer-col3"><?php if( is_active_sidebar('footer-3' ) ){
                                        dynamic_sidebar('footer-3' );
                              }elseif(is_customize_preview()){?>
-     	                     <a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Add Widget', 'zita' );?></a>
+     	                     <?php zita_admin_prompt( 'widgets.php', __( 'Add Widget', 'zita' ) ); ?>
                           <?php }?>
                       </div>
                       <?php elseif($zita_bottom_footer_widget_layout=='ft-wgt-four'): ?>
@@ -465,25 +465,25 @@ $any_footer_widget_active = is_active_sidebar('footer-1')
 		             	<?php if( is_active_sidebar('footer-1' ) ){
                                        dynamic_sidebar('footer-1' );
                              }elseif(is_customize_preview()){?>
-     	                     <a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Add Widget', 'zita' );?></a>
+     	                     <?php zita_admin_prompt( 'widgets.php', __( 'Add Widget', 'zita' ) ); ?>
                           <?php }?>
                       </div>
 		             <div class="widget-footer-col2"><?php if( is_active_sidebar('footer-2' ) ){
                                        dynamic_sidebar('footer-2' );
                              }elseif(is_customize_preview()){?>
-     	                     <a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Add Widget', 'zita' );?></a>
+     	                     <?php zita_admin_prompt( 'widgets.php', __( 'Add Widget', 'zita' ) ); ?>
                           <?php }?>
                       </div>
 		             <div class="widget-footer-col3"><?php if( is_active_sidebar('footer-3' ) ){
                                        dynamic_sidebar('footer-3' );
                              }elseif(is_customize_preview()){?>
-     	                     <a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Add Widget', 'zita' );?></a>
+     	                     <?php zita_admin_prompt( 'widgets.php', __( 'Add Widget', 'zita' ) ); ?>
                           <?php }?>
                       </div>
 		             <div class="widget-footer-col4"><?php if( is_active_sidebar('footer-4' ) ){
                                        dynamic_sidebar('footer-4' );
                              }elseif(is_customize_preview()){?>
-     	                     <a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Add Widget', 'zita' );?></a>
+     	                     <?php zita_admin_prompt( 'widgets.php', __( 'Add Widget', 'zita' ) ); ?>
                           <?php }?>
                       </div>
                   <?php elseif($zita_bottom_footer_widget_layout=='ft-wgt-five'): ?>
@@ -491,19 +491,19 @@ $any_footer_widget_active = is_active_sidebar('footer-1')
 		             	<?php if( is_active_sidebar('footer-1' ) ){
                                        dynamic_sidebar('footer-1' );
                              }elseif(is_customize_preview()){?>
-     	                     <a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Add Widget', 'zita' );?></a>
+     	                     <?php zita_admin_prompt( 'widgets.php', __( 'Add Widget', 'zita' ) ); ?>
                           <?php }?>
                       </div>
 		             <div class="widget-footer-col2"><?php if( is_active_sidebar('footer-2' ) ){
                                        dynamic_sidebar('footer-2' );
                              }elseif(is_customize_preview()){?>
-     	                     <a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Add Widget', 'zita' );?></a>
+     	                     <?php zita_admin_prompt( 'widgets.php', __( 'Add Widget', 'zita' ) ); ?>
                           <?php }?>
                       </div>
 		             <div class="widget-footer-col3"><?php if( is_active_sidebar('footer-3' ) ){
                                        dynamic_sidebar('footer-3' );
                              }elseif(is_customize_preview()){?>
-     	                     <a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Add Widget', 'zita' );?></a>
+     	                     <?php zita_admin_prompt( 'widgets.php', __( 'Add Widget', 'zita' ) ); ?>
                           <?php }?>
                       </div>
                        <?php elseif($zita_bottom_footer_widget_layout=='ft-wgt-six'): ?>
@@ -511,19 +511,19 @@ $any_footer_widget_active = is_active_sidebar('footer-1')
 		             	<?php if( is_active_sidebar('footer-1' ) ){
                                        dynamic_sidebar('footer-1' );
                              }elseif(is_customize_preview()){?>
-     	                     <a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Add Widget', 'zita' );?></a>
+     	                     <?php zita_admin_prompt( 'widgets.php', __( 'Add Widget', 'zita' ) ); ?>
                           <?php }?>
                       </div>
 		             <div class="widget-footer-col2"><?php if( is_active_sidebar('footer-2' ) ){
                                        dynamic_sidebar('footer-2' );
                              }elseif(is_customize_preview()){?>
-     	                     <a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Add Widget', 'zita' );?></a>
+     	                     <?php zita_admin_prompt( 'widgets.php', __( 'Add Widget', 'zita' ) ); ?>
                           <?php }?>
                       </div>
 		             <div class="widget-footer-col3"><?php if( is_active_sidebar('footer-3' ) ){
                                        dynamic_sidebar('footer-3' );
                              }elseif(is_customize_preview()){?>
-     	                     <a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Add Widget', 'zita' );?></a>
+     	                     <?php zita_admin_prompt( 'widgets.php', __( 'Add Widget', 'zita' ) ); ?>
                           <?php }?>
                       </div>
                   <?php elseif($zita_bottom_footer_widget_layout=='ft-wgt-seven'): ?>
@@ -531,13 +531,13 @@ $any_footer_widget_active = is_active_sidebar('footer-1')
 		             	<?php if( is_active_sidebar('footer-1' ) ){
                                        dynamic_sidebar('footer-1' );
                              }elseif(is_customize_preview()){?>
-     	                     <a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Add Widget', 'zita' );?></a>
+     	                     <?php zita_admin_prompt( 'widgets.php', __( 'Add Widget', 'zita' ) ); ?>
                           <?php }?>
                       </div>
 		             <div class="widget-footer-col2"><?php if( is_active_sidebar('footer-2' ) ){
                                        dynamic_sidebar('footer-2' );
                              }elseif(is_customize_preview()){?>
-     	                     <a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Add Widget', 'zita' );?></a>
+     	                     <?php zita_admin_prompt( 'widgets.php', __( 'Add Widget', 'zita' ) ); ?>
                           <?php }?>
                       </div>
                   <?php elseif($zita_bottom_footer_widget_layout=='ft-wgt-eight'): ?>
@@ -545,13 +545,13 @@ $any_footer_widget_active = is_active_sidebar('footer-1')
 		             	<?php if( is_active_sidebar('footer-1' ) ){
                                        dynamic_sidebar('footer-1' );
                              }elseif(is_customize_preview()){?>
-     	                     <a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Add Widget', 'zita' );?></a>
+     	                     <?php zita_admin_prompt( 'widgets.php', __( 'Add Widget', 'zita' ) ); ?>
                           <?php }?>
                       </div>
 		             <div class="widget-footer-col2"><?php if( is_active_sidebar('footer-2' ) ){
                                        dynamic_sidebar('footer-2' );
                              }elseif(is_customize_preview()){?>
-     	                     <a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Add Widget', 'zita' );?></a>
+     	                     <?php zita_admin_prompt( 'widgets.php', __( 'Add Widget', 'zita' ) ); ?>
                           <?php }?>
                       </div>
                   <?php endif;?>

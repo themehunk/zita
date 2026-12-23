@@ -72,7 +72,7 @@ if($page_post_meta_set!=='on'){
 if ( ! function_exists( 'zita_page_header_image' ) ){
 function zita_page_header_image($id){
 $page_post_meta_set = get_post_meta($id, 'zita_disable_feature_image_dyn', true ); 
-$featuredimg_url = wp_get_attachment_url( get_post_thumbnail_id($id), 'thumbnail' );
+$featuredimg_url = wp_get_attachment_url( get_post_thumbnail_id( $id ) );
 $headerimg_url = get_theme_mod('header_image','');
 if($page_post_meta_set!=='on'){
       if ((function_exists('has_post_thumbnail')) && (has_post_thumbnail())){ ?>

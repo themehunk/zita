@@ -16,7 +16,7 @@ $zita_page_header_enable = get_theme_mod('zita_page_header_enable',false);
 <div class="entry-header entry-page">
 <?php	
  zita_page_feature_img_post_meta($zita_disable_feature_image_dyn); 
- echo esc_attr(zita_page_title_post_meta($zita_disable_title_dyn)); ?>
+ zita_page_title_post_meta( $zita_disable_title_dyn ); ?>
 </div>
 <?php } ?>
 	<div class="entry-content">

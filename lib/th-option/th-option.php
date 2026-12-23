@@ -21,8 +21,9 @@ function menu_tab() {
 */
 function admin_scripts( $hook ) {
 if ($hook === 'appearance_page_thunk_started'  ) {
-wp_enqueue_style( 'thunk-started-css', get_template_directory_uri() . '/lib/th-option/assets/css/started.css' );
-wp_enqueue_script('zita-admin-load', get_template_directory_uri() . '/lib/th-option/assets/js/th-options.js',array( 'jquery', 'updates' ),'1', true);
+wp_enqueue_style( 'thunk-started-css', get_template_directory_uri() . '/lib/th-option/assets/css/started.css', array(), ZITA_THEME_VERSION );
+add_thickbox();
+wp_enqueue_script('zita-admin-load', get_template_directory_uri() . '/lib/th-option/assets/js/th-options.js',array( 'jquery', 'updates' ), ZITA_THEME_VERSION, true);
 
 $data = apply_filters(
                     'th_option_localize_vars',
@@ -46,8 +47,8 @@ function tab_constant(){
     $tab_array = array();
     $tab_array['header'] = array('theme_brand' => __('ThemeHunk','zita'),
     'theme_brand_url' => esc_url($theme_data->get( 'AuthorURI' )),
-    'welcome'=>sprintf(esc_html__('Welcome To %1s Theme', 'zita'), esc_html($theme_data->get( 'Name' )), $theme_data->get( 'Version' ) ),
-    'welcome_desc' => esc_html($theme_data->get( 'Name' ).' is an eCommerce WordPress theme specially made for shopping websites.', 'zita' ),
+    'welcome'=>sprintf( esc_html__( 'Welcome To %s Theme', 'zita' ), esc_html( $theme_data->get( 'Name' ) ) ),
+    'welcome_desc' => sprintf( esc_html__( '%s is a fast, customizable multipurpose WordPress theme.', 'zita' ), esc_html( $theme_data->get( 'Name' ) ) ),
     'v'=> 'Version '.esc_html($theme_data->get( 'Version' ))
     );
     return $tab_array;
@@ -68,55 +69,42 @@ function tab_page() {
 // Home Page Setup
 
 function th_default_home() {
-
-if ( ! current_user_can( 'administrator' ) ) {
-
-                    wp_die( - 1, 403 );
-                    
-              } 
-
-check_ajax_referer( '_nonce','nonce');  
-
-$pages = get_pages(
-    array(
-    'meta_key' => '_wp_page_template',
-    'meta_value' => 'frontpage.php'
-));
-
-$post_id = isset($pages[0]->ID)?$pages[0]->ID:false;
-
-if(empty($pages)){
-
-      $post_id = wp_insert_post(array (
-       'post_type' => 'page',
-       'post_title' => __('Home Page','zita'),
-       'post_content' => '',
-       'post_status' => 'publish',
-       'comment_status' => 'closed',   // if you prefer
-       'ping_status' => 'closed',      // if you prefer
-       'page_template' =>'frontpage.php', //Sets the template for the page.
-    ));
-  }
-      if($post_id){
-        update_option( 'page_on_front', $post_id );
-        update_option( 'show_on_front', 'page' );
-    }
-    wp_die(); // this is required to terminate immediately and return a proper response
+	check_ajax_referer( '_nonce', 'nonce' );
+	if ( ! current_user_can( 'manage_options' ) || ! current_user_can( 'publish_pages' ) ) {
+		wp_send_json_error( array( 'message' => __( 'You are not allowed to change the home page.', 'zita' ) ), 403 );
+	}
+	if ( ! $this->_check_homepage_setup() ) {
+		// Reuse the page created earlier, if it is still published.
+		$post_id = (int) get_option( 'zita_home_page_id' );
+		if ( ! $post_id || 'publish' !== get_post_status( $post_id ) ) {
+			$post_id = wp_insert_post(
+				array(
+					'post_type'      => 'page',
+					'post_title'     => __( 'Home Page', 'zita' ),
+					'post_content'   => '',
+					'post_status'    => 'publish',
+					'comment_status' => 'closed',
+					'ping_status'    => 'closed',
+				),
+				true
+			);
+			if ( is_wp_error( $post_id ) ) {
+				wp_send_json_error( array( 'message' => $post_id->get_error_message() ) );
+			}
+			update_option( 'zita_home_page_id', $post_id, false );
+		}
+		update_option( 'page_on_front', $post_id );
+		update_option( 'show_on_front', 'page' );
+	}
+	wp_send_json_success( array( 'message' => __( 'Home Page Activated', 'zita' ) ) );
 }
 
-
-function _check_homepage_setup(){
-
-    $fid =  get_option( 'page_on_front');
-
-    $pages = get_pages(array(
-    'meta_key' => '_wp_page_template',
-    'meta_value' => 'frontpage.php'
-));
-   $post_id = isset($pages[0]->ID)?$pages[0]->ID:false;
-
-
-  return ($fid == $post_id)?true:false;
+/**
+ * Whether a published static page is already set as the home page.
+ */
+function _check_homepage_setup() {
+	$page_id = (int) get_option( 'page_on_front' );
+	return 'page' === get_option( 'show_on_front' ) && $page_id && 'publish' === get_post_status( $page_id );
 }
      /*
           * Plugin install
@@ -125,24 +113,22 @@ function _check_homepage_setup(){
           */
         public function th_activeplugin_install(){
 
-            if ( ! current_user_can( 'administrator' ) ) {
+            check_ajax_referer( '_nonce', 'nonce' );
 
-                    wp_die( - 1, 403 );
-                    
-              } 
+            // Only plugins recommended by this theme can be activated here.
+            $plugin_init = isset( $_POST['init'] ) ? sanitize_text_field( wp_unslash( $_POST['init'] ) ) : '';
+            $recommended = get_theme_support( 'recommend-plugins' );
+            $allowed     = is_array( $recommended ) && isset( $recommended[0] ) ? wp_list_pluck( $recommended[0], 'active_filename' ) : array();
 
-            check_ajax_referer( '_nonce','nonce');  
-
-            if ( ! current_user_can( 'install_plugins' ) || ! isset( $_POST['init'] ) || ! $_POST['init'] ) {
-            wp_send_json_error(
-              array(
-                'success' => false,
-                'message' => __( 'No plugin specified', 'zita' ),
-              )
-            );
-      }
-
-      $plugin_init = ( isset( $_POST['init'] ) ) ? esc_attr( $_POST['init'] ) : '';
+            if ( ! current_user_can( 'activate_plugins' ) || ! in_array( $plugin_init, $allowed, true ) ) {
+                wp_send_json_error(
+                    array(
+                        'success' => false,
+                        'message' => __( 'This plugin cannot be activated here.', 'zita' ),
+                    ),
+                    403
+                );
+            }
 
       $activate = activate_plugin( $plugin_init);
 
@@ -169,7 +155,7 @@ function _check_homepage_setup(){
 function plugin_install_button($plugin){?>
 
         <div class="rcp theme_link th-row">
-           <div class="th-column"><img src="<?php echo esc_url( $plugin['thumb'] );?>" /> </div>
+           <div class="th-column"><img alt="" src="<?php echo esc_url( $plugin['thumb'] );?>" /> </div>
             <div class="th-column">
 
             <div class="title-plugin">

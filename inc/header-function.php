@@ -63,7 +63,7 @@ if ((is_single() || is_page()) || ((class_exists( 'WooCommerce' ))&&(is_woocomme
 }?> <?php if(function_exists('zita_sticky_bottom_header_class')){
     echo esc_attr(zita_sticky_bottom_header_class($zita_sticky_header_dyn));
 }?> <?php if(function_exists('zita_stick_animation_class')){ echo esc_attr(zita_stick_animation_class());} ?> <?php echo esc_attr(zita_header_transparent_class($zita_transparent_header_dyn));?>">
-<a class="skip-link screen-reader-text" href="#content" aria-label="Skip Content"><?php esc_html_e( 'Skip to content', 'zita' ); ?></a>
+<a class="skip-link screen-reader-text" href="#content"><?php esc_html_e( 'Skip to content', 'zita' ); ?></a>
     <?php if($zita_main_header_layout=='mhdrrightpan' || $zita_main_header_layout=='mhdrleftpan'):?>
         <div class="header-pan-icon">
         <span class="pan-icon">
@@ -121,13 +121,13 @@ $zita_main_header_menu_disable = get_theme_mod( 'zita_main_header_menu_disable',
                     <div class="min-bar-container">
         <div class="min-bar-col1">
             <div class="bar-menu-toggle">
-            <button type="button" class="menu-btn" id="bar-menu-btn">
+            <button type="button" class="menu-btn" id="bar-menu-btn" aria-expanded="false" aria-label="<?php esc_attr_e( 'Menu', 'zita' ); ?>">
             <span class="menu-icon-inner"></span>
             </button>
             </div>
             <?php 
     if(class_exists( 'WooCommerce' )){
-    if(get_theme_mod('zita_woo_cart_visibility')=='display-all'){?>
+    if(get_theme_mod('zita_woo_cart_visibility','display-all')=='display-all'){?>
     <div class="zita_woo_cart">
     <?php do_action( 'zita_cart_count' ); 
        do_action( 'zita_cart' );?>
@@ -173,13 +173,13 @@ $zita_main_header_menu_disable = get_theme_mod( 'zita_main_header_menu_disable',
              </div>
              <div class="min-btm-bar-col2">
             <div class="bar-menu-toggle">
-            <button type="button" class="menu-btn" id="bar-menu-btn">
+            <button type="button" class="menu-btn" id="bar-menu-btn" aria-expanded="false" aria-label="<?php esc_attr_e( 'Menu', 'zita' ); ?>">
             <span class="menu-icon-inner"></span>
             </button>
             </div>
             <?php 
     if(class_exists( 'WooCommerce' )){
-    if(get_theme_mod('zita_woo_cart_visibility')=='display-all'){?>
+    if(get_theme_mod('zita_woo_cart_visibility','display-all')=='display-all'){?>
     <div class="zita_woo_cart">
     <?php do_action( 'zita_cart_count' ); 
        do_action( 'zita_cart' );?>
@@ -238,7 +238,7 @@ $zitapro_menu_effect = get_theme_mod( 'zitapro_menu_effect','linkeffect-none');
         <nav>
         <!-- Menu Toggle btn-->
         <div class="menu-toggle">
-            <button type="button" class="menu-btn" id="menu-btn">
+            <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-label="<?php esc_attr_e( 'Menu', 'zita' ); ?>">
             <div class="btn">
                 <span class="icon-bar" tabindex="-1"></span>
                 <span class="icon-bar" tabindex="-1"></span>
@@ -317,7 +317,7 @@ $description            = get_bloginfo( 'description', 'display' );?>
 if($title_disable!='' || $tagline_disable!=''){
 if($title_disable!=''){	
 ?>
-<?php if(zita_is_blog()){?>
+<?php if( is_home() && ! get_theme_mod( 'zita_page_header_enable', false ) ){?>
 <h1 class="site-title">
     <span>
     <a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a>
@@ -398,7 +398,7 @@ if ( has_nav_menu('zita-above-menu' ) ) {?>
 <!-- Menu Toggle btn-->
      <nav> 
         <div class="menu-toggle">
-            <button type="button" class="menu-btn menu-btn-abv" id="menu-btn-abv">
+            <button type="button" class="menu-btn menu-btn-abv" id="menu-btn-abv" aria-expanded="false" aria-label="<?php esc_attr_e( 'Menu', 'zita' ); ?>">
             	<div class="btn">
                 <span class="icon-bar" tabindex="-1"></span>
                 <span class="icon-bar" tabindex="-1"></span>
@@ -414,12 +414,12 @@ if ( has_nav_menu('zita-above-menu' ) ) {?>
     </nav>
 <?php 
   }else{?>
-<a href="<?php echo esc_url( admin_url( 'nav-menus.php' ) ); ?>"><?php esc_html_e( 'Assign Above header menu', 'zita' );?></a>
+<?php zita_admin_prompt( 'nav-menus.php', __( 'Assign Above header menu', 'zita' ) ); ?>
  <?php }
 }
 elseif($content=='search'){?>
 <div class="searchfrom">
-<a href="#" class="search-btn"><i class="fa fa-search"></i></a>
+<a href="#" class="search-btn" role="button" aria-expanded="false" aria-label="<?php esc_attr_e( 'Search', 'zita' ); ?>"><i class="fa fa-search" aria-hidden="true"></i></a>
 <?php get_search_form();?>
 </div>
 <?php }elseif($content=='widget'){?>
@@ -427,7 +427,7 @@ elseif($content=='search'){?>
     <?php if( is_active_sidebar('top-header-widget-col1' ) ){
     dynamic_sidebar('top-header-widget-col1' );
      }else{?>
-     	<a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Add Widget', 'zita' );?></a>
+     	<?php zita_admin_prompt( 'widgets.php', __( 'Add Widget', 'zita' ) ); ?>
      <?php }?>
      </div>
 <?php }elseif($content=='social'){?>
@@ -454,7 +454,7 @@ $zita_mobile_menu_open = get_theme_mod( 'zita_mobile_menu_open','overcenter');?>
 <!-- Menu Toggle btn-->
         <nav> 
         <div class="menu-toggle">
-            <button type="button" class="menu-btn menu-btn-abv" id="menu-btn-abv">
+            <button type="button" class="menu-btn menu-btn-abv" id="menu-btn-abv" aria-expanded="false" aria-label="<?php esc_attr_e( 'Menu', 'zita' ); ?>">
                 <div class="btn">
                 <span class="icon-bar" tabindex="-1"></span>
                 <span class="icon-bar" tabindex="-1"></span>
@@ -470,12 +470,12 @@ $zita_mobile_menu_open = get_theme_mod( 'zita_mobile_menu_open','overcenter');?>
     </nav>
 <?php 
  }else{?>
-<a href="<?php echo esc_url( admin_url( 'nav-menus.php' ) ); ?>"><?php esc_html_e( 'Assign Above header menu', 'zita' );?></a>
+<?php zita_admin_prompt( 'nav-menus.php', __( 'Assign Above header menu', 'zita' ) ); ?>
  <?php }
 }
 elseif($content=='search'){?>
 <div class="searchfrom">
-<a href="#" class="search-btn"><i class="fa fa-search"></i></a>
+<a href="#" class="search-btn" role="button" aria-expanded="false" aria-label="<?php esc_attr_e( 'Search', 'zita' ); ?>"><i class="fa fa-search" aria-hidden="true"></i></a>
 <?php get_search_form();?>
 </div>
 <?php }elseif($content=='widget'){?>
@@ -483,7 +483,7 @@ elseif($content=='search'){?>
     <?php if( is_active_sidebar('top-header-widget-col2' ) ){
     dynamic_sidebar('top-header-widget-col2' );
      }else{?>
-     	<a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Add Widget', 'zita' );?></a>
+     	<?php zita_admin_prompt( 'widgets.php', __( 'Add Widget', 'zita' ) ); ?>
      <?php }?>
      </div>
 <?php }elseif($content=='social'){?>
@@ -511,7 +511,7 @@ $zita_mobile_menu_open = get_theme_mod( 'zita_mobile_menu_open','overcenter');?>
 <!-- Menu Toggle btn-->
        <nav> 
         <div class="menu-toggle">
-            <button type="button" class="menu-btn menu-btn-abv" id="menu-btn-abv">
+            <button type="button" class="menu-btn menu-btn-abv" id="menu-btn-abv" aria-expanded="false" aria-label="<?php esc_attr_e( 'Menu', 'zita' ); ?>">
                 <div class="btn">
                 <span class="icon-bar" tabindex="-1"></span>
                 <span class="icon-bar" tabindex="-1"></span>
@@ -527,12 +527,12 @@ $zita_mobile_menu_open = get_theme_mod( 'zita_mobile_menu_open','overcenter');?>
     </nav>
 <?php 
  }else{?>
-<a href="<?php echo esc_url( admin_url( 'nav-menus.php' ) ); ?>"><?php esc_html_e( 'Assign Above header menu', 'zita' );?></a>
+<?php zita_admin_prompt( 'nav-menus.php', __( 'Assign Above header menu', 'zita' ) ); ?>
  <?php }
 }
 elseif($content=='search'){?>
 <div class="searchfrom">
-<a href="#" class="search-btn"><i class="fa fa-search"></i></a>
+<a href="#" class="search-btn" role="button" aria-expanded="false" aria-label="<?php esc_attr_e( 'Search', 'zita' ); ?>"><i class="fa fa-search" aria-hidden="true"></i></a>
 <?php get_search_form();?>
 </div>
 <?php }elseif($content=='widget'){?>
@@ -540,7 +540,7 @@ elseif($content=='search'){?>
     <?php if( is_active_sidebar('top-header-widget-col3' ) ){
     dynamic_sidebar('top-header-widget-col3' );
      }else{?>
-     	<a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Add Widget', 'zita' );?></a>
+     	<?php zita_admin_prompt( 'widgets.php', __( 'Add Widget', 'zita' ) ); ?>
      <?php }?>
      </div>
 <?php }elseif($content=='social'){?>
@@ -611,7 +611,7 @@ $zita_mobile_menu_open = get_theme_mod( 'zita_mobile_menu_open','overcenter');?>
 <!-- Menu Toggle btn-->
         <nav> 
         <div class="menu-toggle">
-            <button type="button" class="menu-btn menu-btn-btm" id="menu-btn-btm">
+            <button type="button" class="menu-btn menu-btn-btm" id="menu-btn-btm" aria-expanded="false" aria-label="<?php esc_attr_e( 'Menu', 'zita' ); ?>">
                 <div class="btn">
                 <span class="icon-bar" tabindex="-1"></span>
                 <span class="icon-bar" tabindex="-1"></span>
@@ -628,12 +628,12 @@ $zita_mobile_menu_open = get_theme_mod( 'zita_mobile_menu_open','overcenter');?>
 <?php 
 
  }else{?>
-<a href="<?php echo esc_url( admin_url( 'nav-menus.php' ) ); ?>"><?php esc_html_e( 'Assign Bottom Header Menu', 'zita' );?></a>
+<?php zita_admin_prompt( 'nav-menus.php', __( 'Assign Bottom Header Menu', 'zita' ) ); ?>
  <?php }
 }
 elseif($content=='search'){?>
 <div class="searchfrom">
-<a href="#" class="search-btn"><i class="fa fa-search"></i></a>
+<a href="#" class="search-btn" role="button" aria-expanded="false" aria-label="<?php esc_attr_e( 'Search', 'zita' ); ?>"><i class="fa fa-search" aria-hidden="true"></i></a>
 <?php get_search_form();?>
 </div>
 <?php }elseif($content=='widget'){?>
@@ -641,7 +641,7 @@ elseif($content=='search'){?>
     <?php if( is_active_sidebar('bottom-header-widget-col1' ) ){
     dynamic_sidebar('bottom-header-widget-col1' );
      }else{?>
-        <a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Add Widget', 'zita' );?></a>
+        <?php zita_admin_prompt( 'widgets.php', __( 'Add Widget', 'zita' ) ); ?>
      <?php }?>
      </div>
 <?php }elseif($content=='social'){?>
@@ -668,7 +668,7 @@ $zita_mobile_menu_open = get_theme_mod( 'zita_mobile_menu_open','overcenter'); ?
 <!-- Menu Toggle btn-->
         <nav> 
         <div class="menu-toggle">
-            <button type="button" class="menu-btn menu-btn-btm" id="menu-btn-btm">
+            <button type="button" class="menu-btn menu-btn-btm" id="menu-btn-btm" aria-expanded="false" aria-label="<?php esc_attr_e( 'Menu', 'zita' ); ?>">
                 <div class="btn">
                 <span class="icon-bar" tabindex="-1"></span>
                 <span class="icon-bar" tabindex="-1"></span>
@@ -685,12 +685,12 @@ $zita_mobile_menu_open = get_theme_mod( 'zita_mobile_menu_open','overcenter'); ?
 <?php 
 
  }else{?>
-<a href="<?php echo esc_url( admin_url( 'nav-menus.php' ) ); ?>"><?php esc_html_e( 'Assign Bottom Header Menu', 'zita' );?></a>
+<?php zita_admin_prompt( 'nav-menus.php', __( 'Assign Bottom Header Menu', 'zita' ) ); ?>
  <?php }
 }
 elseif($content=='search'){?>
 <div class="searchfrom">
-<a href="#" class="search-btn"><i class="fa fa-search"></i></a>
+<a href="#" class="search-btn" role="button" aria-expanded="false" aria-label="<?php esc_attr_e( 'Search', 'zita' ); ?>"><i class="fa fa-search" aria-hidden="true"></i></a>
 <?php get_search_form();?>
 </div>
 <?php }elseif($content=='widget'){?>
@@ -698,7 +698,7 @@ elseif($content=='search'){?>
     <?php if( is_active_sidebar('bottom-header-widget-col2' ) ){
     dynamic_sidebar('bottom-header-widget-col2' );
      }else{?>
-        <a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Add Widget', 'zita' );?></a>
+        <?php zita_admin_prompt( 'widgets.php', __( 'Add Widget', 'zita' ) ); ?>
      <?php }?>
      </div>
 <?php }elseif($content=='social'){?>
@@ -725,7 +725,7 @@ $zita_mobile_menu_open = get_theme_mod( 'zita_mobile_menu_open','overcenter'); ?
 <!-- Menu Toggle btn-->
         <nav> 
         <div class="menu-toggle">
-            <button type="button" class="menu-btn menu-btn-btm" id="menu-btn-btm">
+            <button type="button" class="menu-btn menu-btn-btm" id="menu-btn-btm" aria-expanded="false" aria-label="<?php esc_attr_e( 'Menu', 'zita' ); ?>">
                 <div class="btn">
                 <span class="icon-bar" tabindex="-1"></span>
                 <span class="icon-bar" tabindex="-1"></span>
@@ -742,12 +742,12 @@ $zita_mobile_menu_open = get_theme_mod( 'zita_mobile_menu_open','overcenter'); ?
 <?php 
 
  }else{?>
-<a href="<?php echo esc_url( admin_url( 'nav-menus.php' ) ); ?>"><?php esc_html_e( 'Assign Bottom Header Menu', 'zita' );?></a>
+<?php zita_admin_prompt( 'nav-menus.php', __( 'Assign Bottom Header Menu', 'zita' ) ); ?>
  <?php }
 }
 elseif($content=='search'){?>
 <div class="searchfrom">
-<a href="#" class="search-btn"><i class="fa fa-search"></i></a>
+<a href="#" class="search-btn" role="button" aria-expanded="false" aria-label="<?php esc_attr_e( 'Search', 'zita' ); ?>"><i class="fa fa-search" aria-hidden="true"></i></a>
 <?php get_search_form();?>
 </div>
 <?php }elseif($content=='widget'){?>
@@ -755,7 +755,7 @@ elseif($content=='search'){?>
     <?php if( is_active_sidebar('bottom-header-widget-col3' ) ){
     dynamic_sidebar('bottom-header-widget-col3' );
      }else{?>
-        <a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Add Widget', 'zita' );?></a>
+        <?php zita_admin_prompt( 'widgets.php', __( 'Add Widget', 'zita' ) ); ?>
      <?php }?>
      </div>
 <?php }elseif($content=='social'){?>
@@ -795,124 +795,53 @@ function zita_header_transparent_class($zita_transparent_post_meta){
 
    }
 }
-if(get_theme_mod('zita_main_header_set','none')!=='none'):
-function zita_add_header_custom_item($items, $args){
-    if(get_theme_mod('zita_main_header_set')=='text'){
-        $csmhtml = get_theme_mod('zita_main_header_texthtml',__('Add your content here','zita'));
-          if( ($args->theme_location!== 'zita-above-menu') && ($args->theme_location!== 'zita-bottom-menu') && ($args->theme_location!== 'zita-abv-footer-menu') && ($args->theme_location!== 'zita-btm-footer-menu')){
-          $items .= '<li class="menu-item zta-custom-item">'
-                  . '<div class="menu-custom-html">'
-                  .  esc_html($csmhtml)
-                  . '</div>'
-                  . '</li>';
-          }
-        return $items;
-    }elseif(get_theme_mod('zita_main_header_set')=='widget'){
-        ob_start();
-dynamic_sidebar('main-header-widget');
-$sidebar = ob_get_contents();
-ob_end_clean();
-          if( ($args->theme_location!== 'zita-above-menu') && ($args->theme_location!== 'zita-bottom-menu') && ($args->theme_location!== 'zita-abv-footer-menu') && ($args->theme_location!== 'zita-btm-footer-menu')){
-            $items .= '<li class="menu-item zta-custom-item">'
-                   . '<div class="menu-custom-widget">'
-                   . $sidebar
-                   . '</div>'
-                   . '</li>';
-          }
-        return $items;
-    }elseif(get_theme_mod('zita_main_header_set')=='search'){
-         if( ($args->theme_location!== 'zita-above-menu') && ($args->theme_location!== 'zita-bottom-menu') && ($args->theme_location!== 'zita-abv-footer-menu') && ($args->theme_location!== 'zita-btm-footer-menu')){
-          $items .= '<li class="menu-item zta-custom-item">'
-                  . '<div class="menu-custom-search">'
-                  .'<div class="searchfrom">'
-                  .'<a href="#" class="search-btn"><i class="fa fa-search"></i></a>'
-                  . get_search_form().'</div>'
-                  .'</div>'
-                  .'</li>';
-          }
-        return $items;
-    }
-    elseif(get_theme_mod('zita_main_header_set')=='social'){
-          if( ($args->theme_location!== 'zita-above-menu') && ($args->theme_location!== 'zita-bottom-menu') && ($args->theme_location!== 'zita-abv-footer-menu') && ($args->theme_location!== 'zita-btm-footer-menu')){
-          $items .= '<li class="menu-item zta-custom-item">
-                    <div class="menu-custom-search"><div class="content-social">
-                    '.zita_social_links().'</div></div></li>';
-          }
-        return $items;
-    }
-    elseif(get_theme_mod('zita_main_header_set')=='button'){
-         $btntxt = get_theme_mod('zita_main_header_btn_txt','');
-         $btnurl = get_theme_mod('zita_main_header_btn_url','');
-          if( ($args->theme_location!== 'zita-above-menu') && ($args->theme_location!== 'zita-bottom-menu') && ($args->theme_location!== 'zita-abv-footer-menu') && ($args->theme_location!== 'zita-btm-footer-menu')){
-          $items .='<a class="main-header-btn" href="'.esc_url($btnurl).'">'.esc_html($btntxt)
-                  .'</a>';
-          }
-        return $items;
-    }
-    elseif(get_theme_mod('zita_main_header_set')=='none'){
-          if( ($args->theme_location!== 'zita-above-menu') && ($args->theme_location!== 'zita-bottom-menu') && ($args->theme_location!== 'zita-abv-footer-menu') && ($args->theme_location!== 'zita-btm-footer-menu')){
-          $items .= '';
-          }
-        return $items;
-    }
-
+if ( ! function_exists( 'zita_main_header_custom_content' ) ) {
+	/**
+	 * Markup for the element chosen in "Main Header" (text, widget, search, social or button).
+	 *
+	 * @since 1.8.0
+	 * @return string
+	 */
+	function zita_main_header_custom_content() {
+		switch ( get_theme_mod( 'zita_main_header_set', 'none' ) ) {
+			case 'text':
+				return '<div class="menu-custom-html">' . esc_html( get_theme_mod( 'zita_main_header_texthtml', __( 'Add your content here', 'zita' ) ) ) . '</div>';
+			case 'widget':
+				ob_start();
+				dynamic_sidebar( 'main-header-widget' );
+				return '<div class="menu-custom-widget">' . ob_get_clean() . '</div>';
+			case 'search':
+				return '<div class="menu-custom-search"><div class="searchfrom">'
+					. '<a href="#" class="search-btn" role="button" aria-expanded="false" aria-label="' . esc_attr__( 'Search', 'zita' ) . '"><i class="fa fa-search" aria-hidden="true"></i></a>'
+					. get_search_form( false ) . '</div></div>';
+			case 'social':
+				return '<div class="menu-custom-search"><div class="content-social">' . zita_social_links() . '</div></div>';
+			case 'button':
+				return '<a class="main-header-btn" href="' . esc_url( get_theme_mod( 'zita_main_header_btn_url', '' ) ) . '">' . esc_html( get_theme_mod( 'zita_main_header_btn_txt', '' ) ) . '</a>';
+		}
+		return '';
+	}
 }
-add_filter('wp_nav_menu_items', 'zita_add_header_custom_item', 10, 2);
-endif;
+/**
+ * Append the custom element to the main menu only.
+ */
+function zita_add_header_custom_item( $items, $args ) {
+	if ( ! isset( $args->theme_location ) || 'zita-main-menu' !== $args->theme_location ) {
+		return $items;
+	}
+	$content = zita_main_header_custom_content();
+	if ( '' === $content ) {
+		return $items;
+	}
+	$class = 'button' === get_theme_mod( 'zita_main_header_set' ) ? 'zta-custom-item zta-custom-button' : 'zta-custom-item';
+	return $items . '<li class="menu-item ' . $class . '">' . $content . '</li>';
+}
+add_filter( 'wp_nav_menu_items', 'zita_add_header_custom_item', 10, 2 );
 /************************/
-// Without menu 
+// Without menu
 /************************/
-function zita_add_header_widthout_menu_custom_item(){
-     $items="";
-    if(get_theme_mod('zita_main_header_set')=='text'){
-        $csmhtml = get_theme_mod('zita_main_header_texthtml',__('Add your content here','zita'));
-          $items .= '<div class="menu-custom-html">'
-                  . esc_html($csmhtml)
-                  . '</div>';
-          
-        return $items;
-    }elseif(get_theme_mod('zita_main_header_set')=='widget'){
-        ob_start();
-dynamic_sidebar('main-header-widget');
-$sidebar = ob_get_contents();
-ob_end_clean();
-          
-            $items .= '<div class="menu-custom-widget">'
-                   . $sidebar
-                   . '</div>';           
-        return $items;
-    }elseif(get_theme_mod('zita_main_header_set')=='search'){
-          
-          $items .='<div class="menu-custom-search">'
-                  .'<div class="searchfrom">'
-                  .'<a href="#" class="search-btn"><i class="fa fa-search"></i></a>'
-                  . get_search_form().'</div>'
-                  .'</div>';
-                  return $items;
-                 
-          }
-      
-    elseif(get_theme_mod('zita_main_header_set')=='social'){
-          
-          $items .= '<div class="menu-custom-search"><div class="content-social">
-                    '.zita_social_links().'</div></div></li>';
-         
-        return $items;
-    }
-    elseif(get_theme_mod('zita_main_header_set')=='button'){
-         $btntxt = get_theme_mod('zita_main_header_btn_txt','');
-         $btnurl = get_theme_mod('zita_main_header_btn_url','');
-          
-          $items .='<a class="main-header-btn" href="'.esc_url($btnurl).'">'.esc_html($btntxt)
-                  .'</a>';
-        return $items;
-    }
-    elseif(get_theme_mod('zita_main_header_set')=='none'){
-          
-          $items .= '';
-          
-        return $items;
-    }
+function zita_add_header_widthout_menu_custom_item() {
+	return zita_main_header_custom_content();
 }
 /***********************************************************
 *Header Post Meta Hide and show Function for Zita Theme
@@ -957,7 +886,7 @@ function zita_preloader(){
     $zita_preloader_image_upload = get_theme_mod('zita_preloader_image_upload',ZITA_LOADER);
     if($zita_preloader_enable==true){ ?>
     <div class="zita_overlayloader">
-    <div class="zita-pre-loader"><img src="<?php echo esc_url($zita_preloader_image_upload);?>"></div>
+    <div class="zita-pre-loader"><img alt="" src="<?php echo esc_url($zita_preloader_image_upload);?>"></div>
     </div> 
    <?php }
    }
@@ -976,12 +905,12 @@ if( ! function_exists( 'zita_page_header_markup' ) ){
         <?php   } 
                elseif (zita_is_blog()) { ?>
                 <div class="entry-header entry-page blog">
-                    <h1 class="entry-title"><?php echo __('Blog','zita')?></h1>
+                    <h1 class="entry-title"><?php esc_html_e( 'Blog', 'zita' ); ?></h1>
                 </div>
               <?php }
               else{ ?>
                 <div class="entry-header entry-page">
-                <?php echo esc_attr(zita_page_title_post_meta(get_post_meta($id, 'zita_disable_title_dyn', true ))); ?>
+                <?php zita_page_title_post_meta( get_post_meta( $id, 'zita_disable_title_dyn', true ) ); ?>
                 </div>
           <?php    } ?>
                 </div>

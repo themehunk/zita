@@ -79,7 +79,7 @@ jQuery( '.focus-customizer-menu-redirect-col1,.focus-customizer-menu-redirect-co
 } );
 jQuery( '.focus-customizer-social_media-redirect-col1,.focus-customizer-social_media-redirect-col2,.focus-customizer-social_media-redirect-col3' ).on( 'click', function (e){
             e.preventDefault();
-            wp.customize.panel( 'zita-social-icon' ).focus();
+            wp.customize.section( 'zita-social-icon' ).focus();
 } );
 
 /* === Checkbox Multiple Control === */
@@ -100,7 +100,7 @@ jQuery( '.focus-customizer-social_media-redirect-col1,.focus-customizer-social_m
 
     jQuery('li#customize-control-zita_above_header_layout input,li#customize-control-zita_bottom_header_layout input,li#customize-control-zita_above_footer_layout input,li#customize-control-zita_bottom_footer_layout input,li#customize-control-zita_bottom_footer_widget_layout input:not(#zita_bottom_footer_widget_layout-ft-wgt-four)').attr("disabled",true);
     jQuery('input[id=zita_main_header_layout-mhdrcenter],input[id=zita_main_header_layout-mhdrright],input[id=zita_main_header_layout-mhdrleftpan],input[id=zita_main_header_layout-mhdrrightpan],input[id=zita_main_header_layout-mhdfull],input[id=zita_main_header_layout-mhdminbarleft]').attr("disabled",true);
-    jQuery('#_customize-input-zita_main_header_set option:not([value="social"]').attr("disabled",true).css("color", "red");
+    jQuery('#_customize-input-zita_main_header_set option:not([value="social"])').attr("disabled",true).css("color", "red");
     jQuery('#_customize-input-zita_blog_grid_layout option[value="zta-three-colm"],#_customize-input-zita_blog_grid_layout option[value="zta-four-colm"],#_customize-input-zita_blog_post_pagination option[value="click"],#_customize-input-zita_blog_post_pagination option[value="scroll"],#_customize-input-zita_single_post_content_width option[value="custom"],#_customize-input-zita_woo_product_animation option[value="zoom"],#_customize-input-zita_woo_product_animation option[value="swap"],#_customize-input-zita_single_product_content_width option[value="custom"]').attr("disabled",true).css("color", "red");
     jQuery('input#_customize-input-zita_blog_highlight,input#_customize-input-zita_scroll_to_top_disable,input#_customize-input-zita_preloader_enable').attr("disabled",true);
 

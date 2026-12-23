@@ -13,6 +13,7 @@
 <!-- Main Footer (rendered via hook) -->
 <?php do_action( 'zita_footer' ); ?> <!-- Footer content injected via hook -->
 <?php do_action( 'zita_after_footer' ); ?>
+</div><!-- #page -->
 <?php wp_footer(); ?>
 </body>
 </html>

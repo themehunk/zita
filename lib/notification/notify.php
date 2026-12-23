@@ -1,48 +1,34 @@
 <?php
 include_once(ABSPATH . 'wp-admin/includes/plugin.php');
 
-function set_cookie() { 
- 
-       $expire_time = time() + (86400 * 7); // 7 days in seconds
-
-    if (!isset($_COOKIE['zita_thms_time'])) {
-        // Set a cookie for 7 days
-        setcookie('zita_thms_time', $expire_time, $expire_time, COOKIEPATH, COOKIE_DOMAIN);
-    }
- 
-    }
-    function unset_cookie(){
-
-            $visit_time = time();
-    if (isset($_COOKIE['zita_thms_time']) && $_COOKIE['zita_thms_time'] < $visit_time) {
-        setcookie('zita_thms_time', '', time() - 3600, COOKIEPATH, COOKIE_DOMAIN);
-    }
-    }
-
-    function clear_notice_cookie() {
-    // Clear the cookie when the theme is switched
-    if (isset($_COOKIE['zita_thms_time'])) {
-        setcookie('zita_thms_time', '', time() - 3600, COOKIEPATH, COOKIE_DOMAIN);
-    }
+/**
+ * Dismiss the welcome notice for seven days. Runs before output so the cookie can be sent.
+ */
+function zita_dismiss_welcome_notice() {
+	if ( empty( $_GET['notice-disable'] ) || isset( $_COOKIE['zita_thms_time'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only hides a notice in this browser.
+		return;
+	}
+	$expires = time() + WEEK_IN_SECONDS;
+	setcookie( 'zita_thms_time', (string) $expires, $expires, COOKIEPATH, COOKIE_DOMAIN );
+	$_COOKIE['zita_thms_time'] = (string) $expires;
 }
+add_action( 'admin_init', 'zita_dismiss_welcome_notice' );
 
-    if(isset($_GET['notice-disable']) && $_GET['notice-disable'] == true){
-        add_action('admin_init', 'set_cookie');
-        }
-
-
-        if(!isset($_COOKIE['zita_thms_time'])) {
-             add_action('admin_notices', 'zita_display_admin_notice');
-
-        }
-
-        if(isset($_COOKIE['zita_thms_time'])) {
-            add_action( 'admin_notices', 'unset_cookie');
-        }
+/**
+ * Show the welcome notice again after the theme is switched.
+ */
+function zita_clear_notice_cookie() {
+	if ( isset( $_COOKIE['zita_thms_time'] ) && ! headers_sent() ) {
+		setcookie( 'zita_thms_time', '', time() - HOUR_IN_SECONDS, COOKIEPATH, COOKIE_DOMAIN );
+	}
+}
+add_action( 'admin_notices', 'zita_display_admin_notice' );
 
 // Display admin notice
 function zita_display_admin_notice() {
-    // clearstatcache();
+    if ( isset( $_COOKIE['zita_thms_time'] ) || ! current_user_can( 'install_plugins' ) ) {
+        return;
+    }
 
      $allowed_pages = array(
         'dashboard',             // index.php
@@ -106,11 +92,11 @@ function zita_display_admin_notice() {
             echo '<div class="notice notice-info th-shop-mania-wrapper-banner is-dismissible">
                 <div class="left"><h2 class="title">
                      '.sprintf( esc_html__( 'Thank you for installing %1$s - Version %2$s', 'zita' ), esc_html( $theme_data->Name ), esc_html( $theme_data->Version ) ).'</h2>
-                    <p>' . esc_html__('To take full advantage of all the features this theme has to offer, please install and activate the ', 'zita') . '<strong>Zite Site Library</strong></p>
+                    <p>' . esc_html__('To take full advantage of all the features this theme has to offer, please install and activate the ', 'zita') . '<strong>Zita Site Library</strong></p>
                     <button class="button button-primary" id="go-to-starter-sites" data-slug="' . esc_attr($plugin_pro_slug) . '">' . esc_html__('Go to Ready To Import website Templates ', 'zita') . '</button>
                 </div>
                 <div class="right">
-                    <img src="' . esc_url(get_template_directory_uri() . '/lib/notification/banner.png') . '" />
+                    <img src="' . esc_url(get_template_directory_uri() . '/lib/notification/banner.png') . '" alt="" />
                 </div>
             </div>';
         } else {
@@ -119,12 +105,12 @@ function zita_display_admin_notice() {
                 <div class="left">
                     <h2 class="title">
                      '.sprintf( esc_html__( 'Thank you for installing %1$s - Version %2$s', 'zita' ), esc_html( $theme_data->Name ), esc_html( $theme_data->Version ) ).'</h2>
-                    <p>' . esc_html__('To take full advantage of all the features this theme has to offer, please install and activate the ', 'zita') . '<strong>TH Shop Mania Pro</strong></p>
+                    <p>' . esc_html__('To take full advantage of all the features this theme has to offer, please install and activate the ', 'zita') . '<strong>Zita Pro</strong></p>
                     <button class="button button-primary" id="activate-th-shop-mania-pro" data-slug="' . esc_attr($plugin_pro_slug) . '"><span>' . esc_html__('Activate', 'zita') . '</span><span class="dashicons dashicons-update loader"></span></button>
                      <button class="button button-primary" id="go-to-starter-sites" data-slug="' . esc_attr($plugin_pro_slug) . '" disabled>' . esc_html__('Go to Ready To Import website Templates ', 'zita') . '</button>
                 </div>
                 <div class="right">
-                    <img src="' . esc_url(get_template_directory_uri() . '/lib/notification/banner.png') . '" />
+                    <img src="' . esc_url(get_template_directory_uri() . '/lib/notification/banner.png') . '" alt="" />
                 </div>
             </div>';
         }
@@ -151,7 +137,7 @@ function zita_display_admin_notice() {
 
         echo '</div>
             <div class="right">
-                <img src="' . esc_url(get_template_directory_uri() . '/lib/notification/banner.png') . '" />
+                <img src="' . esc_url(get_template_directory_uri() . '/lib/notification/banner.png') . '" alt="" />
             </div>
             <a href="?notice-disable=1" class="notice-dismiss dashicons dashicons-dismiss dashicons-dismiss-icon"></a>
         </div>';
@@ -162,87 +148,72 @@ function zita_display_admin_notice() {
 // <a href="?notice-disable=1"  class="notice-dismiss dashicons dashicons-dismiss dashicons-dismiss-icon"></a>
 
 
-function zita_install_custom_plugin($plugin_slug) {
-    require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
-    require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+/**
+ * Install a plugin from WordPress.org.
+ *
+ * @param string $plugin_slug Plugin slug.
+ * @return true|WP_Error
+ */
+function zita_install_custom_plugin( $plugin_slug ) {
+	require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
+	require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
 
-    $plugin_info = plugins_api('plugin_information', array('slug' => $plugin_slug));
+	$plugin_info = plugins_api( 'plugin_information', array( 'slug' => $plugin_slug ) );
+	if ( is_wp_error( $plugin_info ) ) {
+		return $plugin_info;
+	}
 
-    if (is_wp_error($plugin_info)) {
-        return $plugin_info->get_error_message();
-    }
-
-    $upgrader = new Plugin_Upgrader(new Plugin_Installer_Skin(array(
-        'api' => $plugin_info,
-    )));
-
-    $result = $upgrader->install($plugin_info->download_link);
-
-    if (is_wp_error($result)) {
-        return $result->get_error_message();
-    }
-
-    return "success";
+	$skin     = new WP_Ajax_Upgrader_Skin();
+	$upgrader = new Plugin_Upgrader( $skin );
+	$result   = $upgrader->install( $plugin_info->download_link );
+	if ( is_wp_error( $result ) ) {
+		return $result;
+	}
+	if ( ! $result ) {
+		$errors = $skin->get_errors();
+		return is_wp_error( $errors ) && $errors->has_errors() ? $errors : new WP_Error( 'zita_install_failed', __( 'The plugin could not be installed.', 'zita' ) );
+	}
+	return true;
 }
 
-// AJAX handler for installing and activating plugins
-add_action('wp_ajax_zita_install_and_activate_callback', 'zita_install_and_activate_callback');
+// AJAX handler for installing and activating plugins.
+add_action( 'wp_ajax_zita_install_and_activate_callback', 'zita_install_and_activate_callback' );
 
-// Callback function to install and activate plugin
+/**
+ * Install (when needed) and activate the site library or the Pro plugin.
+ */
 function zita_install_and_activate_callback() {
+	check_ajax_referer( 'thactivatenonce', 'security' );
 
-    if ( ! current_user_can( 'administrator' ) ) {
+	if ( ! current_user_can( 'activate_plugins' ) ) {
+		wp_send_json_error( array( 'message' => __( 'You are not allowed to activate plugins.', 'zita' ) ), 403 );
+	}
 
-        wp_die( - 1, 403 );
-        
-    } 
-    
-    // Check nonce for security
-    check_ajax_referer('thactivatenonce', 'security');
+	// Only the plugins this theme offers can be requested.
+	$allowed     = array( 'zita-site-library', 'zita-pro' );
+	$plugin_slug = isset( $_POST['plugin_slug'] ) ? sanitize_key( $_POST['plugin_slug'] ) : '';
+	if ( ! in_array( $plugin_slug, $allowed, true ) ) {
+		wp_send_json_error( array( 'message' => __( 'This plugin is not available here.', 'zita' ) ), 400 );
+	}
 
-    // Retrieve plugin slug from AJAX request
-    $plugin_slug = isset($_POST['plugin_slug']) ? sanitize_text_field($_POST['plugin_slug']) : '';
+	$plugin_file = $plugin_slug . '/' . $plugin_slug . '.php';
+	if ( ! file_exists( WP_PLUGIN_DIR . '/' . $plugin_file ) ) {
+		if ( ! current_user_can( 'install_plugins' ) ) {
+			wp_send_json_error( array( 'message' => __( 'You are not allowed to install plugins.', 'zita' ) ), 403 );
+		}
+		$installed = zita_install_custom_plugin( $plugin_slug );
+		if ( is_wp_error( $installed ) ) {
+			wp_send_json_error( array( 'message' => $installed->get_error_message() ) );
+		}
+	}
 
-    if (empty($plugin_slug)) {
-        wp_send_json_error(array('message' => 'Plugin slug is missing.'));
-        return;
-    }
-
-    $plugin_file = WP_PLUGIN_DIR . '/' . $plugin_slug . '/' . $plugin_slug . '.php';
-
-    // Install the plugin
-    if (!file_exists($plugin_file)) {
-        // Start output buffering to capture the plugin installation output
-        ob_start();
-        
-        $status = zita_install_custom_plugin($plugin_slug);
-        
-        // Get the buffered content
-        $install_output = ob_get_clean();
-        
-        if (is_wp_error($status)) {
-            wp_send_json_error(array('message' => $status->get_error_message(), 'install_output' => $install_output));
-            return;
-        }
-        
-        // Check if the plugin file exists after installation
-        if (!file_exists($plugin_file)) {
-            wp_send_json_error(array('message' => 'Plugin file does not exist after installation.', 'install_output' => $install_output));
-            return;
-        }
-    }
-
-    // Activate the plugin
-    if (!is_plugin_active($plugin_file)) {
-        $status = activate_plugin($plugin_file);
-        if (is_wp_error($status)) {
-            wp_send_json_error(array('message' => $status->get_error_message()));
-            return;
-        }
-       
-    }
-     return 'Plugin installed and activated successfully.';
-   
+	if ( ! is_plugin_active( $plugin_file ) ) {
+		$activated = activate_plugin( $plugin_file );
+		if ( is_wp_error( $activated ) ) {
+			wp_send_json_error( array( 'message' => $activated->get_error_message() ) );
+		}
+	}
+	wp_send_json_success( array( 'message' => __( 'Plugin activated.', 'zita' ) ) );
 }
 
 
@@ -276,5 +247,5 @@ add_action('admin_enqueue_scripts', 'zita_admin_script');
 
 
 // Hook the function to clear the cookie when the theme is switched to
-add_action('after_switch_theme', 'clear_notice_cookie');
+add_action( 'after_switch_theme', 'zita_clear_notice_cookie' );
 ?>

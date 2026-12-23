@@ -21,6 +21,8 @@ zita Responsive Menu script
         $aceMenu.find('ul').addClass("sub-menu");
         $aceMenu.find('ul.social-icon').removeClass("sub-menu");
         $aceMenu.find('ul').siblings('a').append('<span class="arrow"></span>');
+        // Submenu toggles work as buttons while the menu is collapsed.
+        $aceMenu.find('.arrow').attr('aria-label', window.zitaMenuL10n ? window.zitaMenuL10n.submenu : 'Toggle submenu');
         if ($menuStyle == 'accordion') {$(this).addClass('collapse');}
         //Window resize on menu breakpoint 
         if($(window).innerWidth()<= $resizeWidth){
@@ -57,11 +59,11 @@ zita Responsive Menu script
             if (w <= $resizeWidth){
                
                 $aceMenu.addClass('collapse hide-menu');
-                $('.arrow').attr("tabindex","0");
+                $aceMenu.find('.arrow').attr({tabindex:"0", role:"button"});
                 $('.menu-toggle').show();
                 }else{
                 $('.mobile-menu-active #zita-menu a').attr("tabindex","0");
-                $('.arrow').attr("tabindex","");
+                $aceMenu.find('.arrow').removeAttr("tabindex role");
                 $aceMenu.attr('data-menu-style', $menuStyle);
                 $aceMenu.removeClass('collapse hide-menu').removeAttr('style');
                 $('.menu-toggle').hide();

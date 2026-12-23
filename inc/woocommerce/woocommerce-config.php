@@ -163,9 +163,9 @@ if ( ! class_exists( 'Zita_Woocommerce' ) ) :
 		 * @return array.
 		 */
 		function zita_product_class( $classes ) {
-			if ( is_shop() || is_product_taxonomy() || post_type_exists( 'product' ) ) {
+			if ( 'product' === get_post_type() ) {
 				$hover_style = get_theme_mod( 'zita_woo_product_animation' );
-				if ( '' !== $hover_style ) {
+				if ( $hover_style ) {
 					$classes[] = 'zita-woo-hover-' . esc_attr($hover_style);
 				}
 				$align_style = get_theme_mod( 'zita_product_content_alignment','' );
@@ -175,12 +175,12 @@ if ( ! class_exists( 'Zita_Woocommerce' ) ) :
 				}
                 $shadow_style = get_theme_mod( 'zita_shop_product_box_shadow' );
 
-				if ( '' !== $shadow_style ) {
+				if ( '' !== (string) $shadow_style ) {
 					$classes[] = 'zita-shadow-' . esc_attr($shadow_style);
 				}
                 $shadow_hvr_style = get_theme_mod( 'zita_shop_product_box_shadow_on_hover' );
 
-				if ( '' !== $shadow_hvr_style ) {
+				if ( '' !== (string) $shadow_hvr_style ) {
 					$classes[] = 'zita-shadow-hover-' . esc_attr($shadow_hvr_style);
 				}
 
@@ -192,7 +192,7 @@ if ( ! class_exists( 'Zita_Woocommerce' ) ) :
 
 				$single_product_tab_style = get_theme_mod( 'zita_single_product_tab_layout','' );
 
-				if ( '' !== $single_product_style ) {
+				if ( $single_product_tab_style ) {
 					$classes[] = 'zita-single-product-tab-'.esc_attr($single_product_tab_style);
 				}
 

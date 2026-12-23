@@ -2145,3 +2145,871 @@ msgstr ""
 #. Author of the plugin/theme
 msgid "WpZita Team"
 msgstr ""
+
+#: inc/block-editor.php:25
+msgid "Link"
+msgstr ""
+
+#: block-pattern.php:17
+msgid "Featured"
+msgstr ""
+
+#: block-pattern.php:18
+msgid "Footers"
+msgstr ""
+
+#: block-pattern.php:19
+msgid "Headers"
+msgstr ""
+
+#: block-pattern.php:20
+msgid "Query"
+msgstr ""
+
+#: block-pattern.php:21
+msgid "Pages"
+msgstr ""
+
+#: customizer/pro-button/class-customize.php:74
+msgid "Unlock Pro Features"
+msgstr ""
+
+#: customizer/pro-button/class-customize.php:75
+msgid "Go Pro"
+msgstr ""
+
+#: customizer/pro-button/class-customize.php:86
+msgid "View Documentation"
+msgstr ""
+
+#: customizer/pro-button/class-customize.php:87
+msgid "View Docs"
+msgstr ""
+
+#: customizer/register-panels-and-sections.php:16
+msgid "WordPress Default"
+msgstr ""
+
+#: customizer/register-panels-and-sections.php:102
+msgid "Page Header"
+msgstr ""
+
+#: customizer/register-panels-and-sections.php:232
+msgid "Advanced Premium Colors Options"
+msgstr ""
+
+#: customizer/register-panels-and-sections.php:296
+msgid "Important Links"
+msgstr ""
+
+#: customizer/register-panels-and-sections.php:301
+msgid "Premium Typography (Pro)"
+msgstr ""
+
+#: customizer/register-panels-and-sections.php:319
+msgid "A lot of Pro Typography Features (Pro)"
+msgstr ""
+
+#: customizer/register-panels-and-sections.php:339 customizer/section/layout/container.php:18
+#, php-format
+msgid "<a target=\"_blank\" href=\"%s\">Get Pro</a> !"
+msgstr ""
+
+#: customizer/section/color/gloabal_color_background.php:97
+msgid "Page Header Color"
+msgstr ""
+
+#: customizer/section/color/hamburger_color.php:98 customizer/section/layout/bottom-footer.php:401
+#, php-format
+msgid "To get acess to all premium features  <a target=\"_blank\" href=\"%s\">Get Pro</a> !"
+msgstr ""
+
+#: customizer/section/color/hamburger_color.php:115
+msgid "Advanced Premium color Options (Pro)"
+msgstr ""
+
+#: customizer/section/layout/above-footer.php:402
+#, php-format
+msgid "To get acess to all premium features <a target=\"_blank\" href=\"%s\">Get Pro</a> !"
+msgstr ""
+
+#: customizer/section/layout/above-header.php:21 customizer/section/layout/bottom-header.php:22
+msgid "Layout (Pro) (Its features will work in Premium version)"
+msgstr ""
+
+#: customizer/section/layout/above-header.php:405 customizer/section/layout/bottom-header.php:409 customizer/section/layout/main-header.php:311
+msgid "Some More Pro Features"
+msgstr ""
+
+#: customizer/section/layout/above-header.php:429
+#, php-format
+msgid "Alot of pro features like  Menu Space , Sub Menu Space, Space Above Header <a target=\"_blank\" href=\"%s\">Get Pro !</a>"
+msgstr ""
+
+#: customizer/section/layout/blog-archive.php:51
+msgid "Three Column (Pro) "
+msgstr ""
+
+#: customizer/section/layout/blog-archive.php:52
+msgid "Four Column (Pro) "
+msgstr ""
+
+#: customizer/section/layout/blog-archive.php:62
+msgid "Make First Post Large (Pro)"
+msgstr ""
+
+#: customizer/section/layout/blog-archive.php:210
+msgid "Enable Post Editor Excerpt"
+msgstr ""
+
+#: customizer/section/layout/blog-archive.php:231
+msgid "Load More (Pro)"
+msgstr ""
+
+#: customizer/section/layout/blog-archive.php:232
+msgid "Infinite Scroll (Pro)"
+msgstr ""
+
+#: customizer/section/layout/blog-single.php:24 inc/woocommerce/customizer/section/layout/single-product.php:27
+msgid "Custom (Pro)"
+msgstr ""
+
+#: customizer/section/layout/bottom-header.php:430
+#, php-format
+msgid "Alot of pro features Menu Space , Sub Menu Space, Space Above Header <a target=\"_blank\" href=\"%s\">Get Pro </a> !"
+msgstr ""
+
+#: customizer/section/layout/container.php:33
+msgid "Container Width (Pro)"
+msgstr ""
+
+#: customizer/section/layout/important-links.php:20
+#, php-format
+msgid "<a target=\"_blank\" href=\"%s\">Review</a>"
+msgstr ""
+
+#: customizer/section/layout/important-links.php:34
+#, php-format
+msgid "<a target=\"_blank\" href=\"%s\">Support</a>"
+msgstr ""
+
+#: customizer/section/layout/important-links.php:50
+#, php-format
+msgid "<a target=\"_blank\" href=\"%s\">Document</a>"
+msgstr ""
+
+#: customizer/section/layout/loader.php:15
+msgid "Enable Loader (Pro)"
+msgstr ""
+
+#: customizer/section/layout/main-header.php:78
+msgid "None (Pro)"
+msgstr ""
+
+#: customizer/section/layout/main-header.php:79
+msgid "Text (Pro)"
+msgstr ""
+
+#: customizer/section/layout/main-header.php:80
+msgid "Search (Pro)"
+msgstr ""
+
+#: customizer/section/layout/main-header.php:81
+msgid "Widget (Pro)"
+msgstr ""
+
+#: customizer/section/layout/main-header.php:83
+msgid "Button (Pro)"
+msgstr ""
+
+#: customizer/section/layout/main-header.php:204
+msgid "Enable Full Width Header (Pro)"
+msgstr ""
+
+#: customizer/section/layout/main-header.php:297
+#, php-format
+msgid "Alot of pro features Space Main Header<a target=\"_blank\" href=\"%s\">Get Pro</a> !"
+msgstr ""
+
+#: customizer/section/layout/scroll-to-top.php:17
+msgid "Disable Scroll To Top (Pro)"
+msgstr ""
+
+#: customizer/section/typography/base-typography.php:47
+msgid "Font family (Pro)"
+msgstr ""
+
+#: customizer/section/typography/base-typography.php:63 customizer/section/typography/base-typography.php:204 customizer/section/typography/base-typography.php:269 customizer/section/typography/base-typography.php:409 customizer/section/typography/base-typography.php:548 customizer/section/typography/base-typography.php:686 customizer/section/typography/base-typography.php:824 customizer/section/typography/base-typography.php:961
+msgid "Font Weight"
+msgstr ""
+
+#: customizer/section/typography/base-typography.php:64 customizer/section/typography/base-typography.php:205 customizer/section/typography/base-typography.php:270 customizer/section/typography/base-typography.php:410 customizer/section/typography/base-typography.php:549 customizer/section/typography/base-typography.php:687 customizer/section/typography/base-typography.php:825 customizer/section/typography/base-typography.php:962
+msgid "Important: Not all fonts support every font-weight."
+msgstr ""
+
+#: customizer/section/typography/base-typography.php:69 customizer/section/typography/base-typography.php:210 customizer/section/typography/base-typography.php:275 customizer/section/typography/base-typography.php:415 customizer/section/typography/base-typography.php:554 customizer/section/typography/base-typography.php:692 customizer/section/typography/base-typography.php:830 customizer/section/typography/base-typography.php:967
+msgid "Thin 100"
+msgstr ""
+
+#: customizer/section/typography/base-typography.php:70 customizer/section/typography/base-typography.php:211 customizer/section/typography/base-typography.php:276 customizer/section/typography/base-typography.php:416 customizer/section/typography/base-typography.php:555 customizer/section/typography/base-typography.php:693 customizer/section/typography/base-typography.php:831 customizer/section/typography/base-typography.php:968
+msgid "Light 200"
+msgstr ""
+
+#: customizer/section/typography/base-typography.php:71 customizer/section/typography/base-typography.php:212 customizer/section/typography/base-typography.php:277 customizer/section/typography/base-typography.php:417 customizer/section/typography/base-typography.php:556 customizer/section/typography/base-typography.php:694 customizer/section/typography/base-typography.php:832 customizer/section/typography/base-typography.php:969
+msgid "Book 300"
+msgstr ""
+
+#: customizer/section/typography/base-typography.php:72 customizer/section/typography/base-typography.php:213 customizer/section/typography/base-typography.php:278 customizer/section/typography/base-typography.php:418 customizer/section/typography/base-typography.php:557 customizer/section/typography/base-typography.php:695 customizer/section/typography/base-typography.php:833 customizer/section/typography/base-typography.php:970
+msgid "Normal 400"
+msgstr ""
+
+#: customizer/section/typography/base-typography.php:73 customizer/section/typography/base-typography.php:214 customizer/section/typography/base-typography.php:279 customizer/section/typography/base-typography.php:419 customizer/section/typography/base-typography.php:558 customizer/section/typography/base-typography.php:696 customizer/section/typography/base-typography.php:834 customizer/section/typography/base-typography.php:971
+msgid "Medium 500"
+msgstr ""
+
+#: customizer/section/typography/base-typography.php:74 customizer/section/typography/base-typography.php:215 customizer/section/typography/base-typography.php:280 customizer/section/typography/base-typography.php:420 customizer/section/typography/base-typography.php:559 customizer/section/typography/base-typography.php:697 customizer/section/typography/base-typography.php:835 customizer/section/typography/base-typography.php:972
+msgid "Semibold 600"
+msgstr ""
+
+#: customizer/section/typography/base-typography.php:75 customizer/section/typography/base-typography.php:216 customizer/section/typography/base-typography.php:281 customizer/section/typography/base-typography.php:421 customizer/section/typography/base-typography.php:560 customizer/section/typography/base-typography.php:698 customizer/section/typography/base-typography.php:836 customizer/section/typography/base-typography.php:973
+msgid "Bold 700"
+msgstr ""
+
+#: customizer/section/typography/base-typography.php:76 customizer/section/typography/base-typography.php:217 customizer/section/typography/base-typography.php:282 customizer/section/typography/base-typography.php:422 customizer/section/typography/base-typography.php:561 customizer/section/typography/base-typography.php:699 customizer/section/typography/base-typography.php:837 customizer/section/typography/base-typography.php:974
+msgid "Extra Bold 900"
+msgstr ""
+
+#: customizer/section/typography/base-typography.php:77 customizer/section/typography/base-typography.php:218 customizer/section/typography/base-typography.php:283 customizer/section/typography/base-typography.php:423 customizer/section/typography/base-typography.php:562 customizer/section/typography/base-typography.php:700 customizer/section/typography/base-typography.php:838 customizer/section/typography/base-typography.php:975
+msgid "Black 900"
+msgstr ""
+
+#: functions.php:97
+msgid "Zita Site Library (Highly Recommended)"
+msgstr ""
+
+#: functions.php:103
+msgid "TH Store One"
+msgstr ""
+
+#: functions.php:115
+msgid "Vayu Blocks – Gutenberg Blocks for WordPress & WooCommerce"
+msgstr ""
+
+#: functions.php:126
+msgid "Th Advance Product Search"
+msgstr ""
+
+#: functions.php:138
+msgid "Th All In One Woo Cart"
+msgstr ""
+
+#: functions.php:149
+msgid "Th Product Compare"
+msgstr ""
+
+#: functions.php:161
+msgid "Lead Form Builder"
+msgstr ""
+
+#: functions.php:172
+msgid "Th Variation Swatches"
+msgstr ""
+
+#: functions.php:183
+msgid "TH Wishlist"
+msgstr ""
+
+#: functions.php:194
+msgid "WP Popup Builder – Popup Forms & Newsletter"
+msgstr ""
+
+#: functions.php:234
+msgid "bbPress Sidebar"
+msgstr ""
+
+#: functions.php:236
+msgid "Add widgets here to appear in your bbPress sidebar."
+msgstr ""
+
+#: functions.php:389
+msgid "Toggle submenu"
+msgstr ""
+
+#: functions.php:389
+msgid "Close menu"
+msgstr ""
+
+#: functions.php:389
+msgid "Back to top"
+msgstr ""
+
+#: inc/admin-function.php:622
+msgid "Filter by Price"
+msgstr ""
+
+#: inc/admin-function.php:624
+msgid "Categories"
+msgstr ""
+
+#: inc/admin-function.php:629
+msgid "Active Filters"
+msgstr ""
+
+#: inc/admin-function.php:630
+msgid "Average Rating"
+msgstr ""
+
+#: inc/admin-function.php:632
+msgid "Filter by Color"
+msgstr ""
+
+#: inc/block-patterns/about.php:11
+msgid "About Section"
+msgstr ""
+
+#: inc/block-patterns/all-products.php:11
+msgid "All Products"
+msgstr ""
+
+#: inc/block-patterns/brand.php:11 lib/th-option/free-pro.php:228
+msgid "Brand Section"
+msgstr ""
+
+#: inc/block-patterns/new-products.php:11
+msgid "New Products Section"
+msgstr ""
+
+#: inc/block-patterns/pricing.php:11
+msgid "Pricing Section"
+msgstr ""
+
+#: inc/block-patterns/ribbon.php:11
+msgid "Ribbon Section"
+msgstr ""
+
+#: inc/block-patterns/service.php:11
+msgid "Service Section"
+msgstr ""
+
+#: inc/block-patterns/testimonials.php:11
+msgid "Testimonial Section"
+msgstr ""
+
+#: inc/blog-function.php:142
+#, php-format
+msgid "View all posts by %s"
+msgstr ""
+
+#: inc/default-string.php:36 template-parts/content-none.php:38
+msgid "Sorry, but nothing matched your search terms. Please try again with some different keywords."
+msgstr ""
+
+#: inc/default-string.php:75 template-parts/content-none.php:44
+msgid "It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help."
+msgstr ""
+
+#: inc/footer-function.php:276
+msgid "Powered by"
+msgstr ""
+
+#: inc/footer-function.php:278 lib/th-option/th-option.php:48
+msgid "ThemeHunk"
+msgstr ""
+
+#: inc/pagination/infinite-scroll.php:60
+msgid "No more posts to load."
+msgstr ""
+
+#: inc/woocommerce/customizer/section/layout/cart.php:39
+msgid "Show as"
+msgstr ""
+
+#: inc/woocommerce/customizer/section/layout/general-sale-badges.php:25
+msgid "Square (Pro)"
+msgstr ""
+
+#: inc/woocommerce/customizer/section/layout/general-sale-badges.php:26
+msgid "Diamond (Pro)"
+msgstr ""
+
+#: inc/woocommerce/customizer/section/layout/shop-page.php:29
+msgid "Zoom (Pro)"
+msgstr ""
+
+#: inc/woocommerce/customizer/section/layout/shop-page.php:30
+msgid "Swap (Pro)"
+msgstr ""
+
+#: inc/woocommerce/customizer/section/layout/woo-layout.php:43
+msgid "WooCommerce"
+msgstr ""
+
+#: inc/woocommerce/woocommerce-common-function.php:274
+msgid "Increase quantity"
+msgstr ""
+
+#: inc/woocommerce/woocommerce-common-function.php:278
+msgid "Decrease quantity"
+msgstr ""
+
+#: lib/notification/customizer-notification/thsm-custom-section.php:47
+msgid "To take full advantage of all the features this theme has to offer, please install and activate the Zita Pro"
+msgstr ""
+
+#: lib/notification/customizer-notification/thsm-custom-section.php:47 lib/notification/customizer-notification/thsm-custom-section.php:53 lib/notification/notify.php:109 lib/notification/notify.php:132
+msgid "Activate"
+msgstr ""
+
+#: lib/notification/customizer-notification/thsm-custom-section.php:53 lib/notification/customizer-notification/thsm-custom-section.php:56
+msgid "To take full advantage of all the features this theme has to offer, please install and activate the Zita Site Library"
+msgstr ""
+
+#: lib/notification/customizer-notification/thsm-custom-section.php:56 lib/th-option/th-option.php:195
+msgid "Install Now"
+msgstr ""
+
+#: lib/notification/customizer-notification/thsm-custom-section.php:60
+msgid "Go to Starter Sites"
+msgstr ""
+
+#: lib/notification/customizer-notification/thsm-custom-section.php:78
+msgid "Thank You for installing Zita Theme"
+msgstr ""
+
+#: lib/notification/notify.php:94 lib/notification/notify.php:107 lib/notification/notify.php:125
+#, php-format
+msgid "Thank you for installing %1$s - Version %2$s"
+msgstr ""
+
+#: lib/notification/notify.php:95 lib/notification/notify.php:108 lib/notification/notify.php:126
+msgid "To take full advantage of all the features this theme has to offer, please install and activate the "
+msgstr ""
+
+#: lib/notification/notify.php:96 lib/notification/notify.php:110 lib/notification/notify.php:130 lib/notification/notify.php:132 lib/notification/notify.php:135
+msgid "Go to Ready To Import website Templates "
+msgstr ""
+
+#: lib/notification/notify.php:135
+msgid "Install"
+msgstr ""
+
+#: lib/notification/notify.php:174
+msgid "The plugin could not be installed."
+msgstr ""
+
+#: lib/notification/notify.php:189
+msgid "You are not allowed to activate plugins."
+msgstr ""
+
+#: lib/notification/notify.php:196
+msgid "This plugin is not available here."
+msgstr ""
+
+#: lib/notification/notify.php:202
+msgid "You are not allowed to install plugins."
+msgstr ""
+
+#: lib/notification/notify.php:216
+msgid "Plugin activated."
+msgstr ""
+
+#: lib/page-meta-box/zita-page-meta-box.php:250
+msgid "Disable Page Header"
+msgstr ""
+
+#: lib/th-option/free-pro.php:6
+msgid "Features"
+msgstr ""
+
+#: lib/th-option/free-pro.php:8
+msgid "Zita Pro"
+msgstr ""
+
+#: lib/th-option/free-pro.php:14
+msgid "Section Hide Option"
+msgstr ""
+
+#: lib/th-option/free-pro.php:29
+msgid "(One layout)"
+msgstr ""
+
+#: lib/th-option/free-pro.php:30
+msgid "(Four Layout)"
+msgstr ""
+
+#: lib/th-option/free-pro.php:38
+msgid "Footer Layout"
+msgstr ""
+
+#: lib/th-option/free-pro.php:51
+msgid "Full Color & Background Control"
+msgstr ""
+
+#: lib/th-option/free-pro.php:54 lib/th-option/free-pro.php:167
+msgid "(Basic)"
+msgstr ""
+
+#: lib/th-option/free-pro.php:55
+msgid "(Advanced)"
+msgstr ""
+
+#: lib/th-option/free-pro.php:62
+msgid "Top Slider Section"
+msgstr ""
+
+#: lib/th-option/free-pro.php:65 lib/th-option/free-pro.php:135
+msgid "(Two Layouts)"
+msgstr ""
+
+#: lib/th-option/free-pro.php:66 lib/th-option/free-pro.php:138
+msgid "(Four Layouts)"
+msgstr ""
+
+#: lib/th-option/free-pro.php:75
+msgid "Tabbed Product Carousel Section"
+msgstr ""
+
+#: lib/th-option/free-pro.php:88
+msgid "Product Carousel Section"
+msgstr ""
+
+#: lib/th-option/free-pro.php:102
+msgid "Woo Category Section"
+msgstr ""
+
+#: lib/th-option/free-pro.php:106
+msgid "(One Layouts)"
+msgstr ""
+
+#: lib/th-option/free-pro.php:109
+msgid "(Three Layouts)"
+msgstr ""
+
+#: lib/th-option/free-pro.php:117
+msgid "Product List Carousel Section"
+msgstr ""
+
+#: lib/th-option/free-pro.php:132
+msgid "Banner Section"
+msgstr ""
+
+#: lib/th-option/free-pro.php:147
+msgid "Ajax Search"
+msgstr ""
+
+#: lib/th-option/free-pro.php:163 lib/th-option/sidebar.php:34
+msgid "Support"
+msgstr ""
+
+#: lib/th-option/free-pro.php:170
+msgid "(Priority)"
+msgstr ""
+
+#: lib/th-option/free-pro.php:184
+msgid "Section Ordering"
+msgstr ""
+
+#: lib/th-option/free-pro.php:195
+msgid "Four Custom Section"
+msgstr ""
+
+#: lib/th-option/free-pro.php:206
+msgid "Off Canvas Sidebar"
+msgstr ""
+
+#: lib/th-option/free-pro.php:217
+msgid "Big Featured Product Section"
+msgstr ""
+
+#: lib/th-option/free-pro.php:239
+msgid "Tabbed Product list Carousel Section"
+msgstr ""
+
+#: lib/th-option/free-pro.php:250
+msgid "Product Multi Slide Widget"
+msgstr ""
+
+#: lib/th-option/free-pro.php:261
+msgid "Product Vertical tabbed Widget"
+msgstr ""
+
+#: lib/th-option/free-pro.php:273
+msgid "About Us Widget "
+msgstr ""
+
+#: lib/th-option/free-pro.php:284
+msgid "Testimonial Widget "
+msgstr ""
+
+#: lib/th-option/free-pro.php:295
+msgid "Pro Theme"
+msgstr ""
+
+#: lib/th-option/free-pro.php:298
+msgid "Access to all Pro features"
+msgstr ""
+
+#: lib/th-option/free-pro.php:299
+msgid "Get zita Pro Now"
+msgstr ""
+
+#: lib/th-option/get-child-theme.php:5
+msgid "Child theme inherit the style and functionality of parent theme, you can easily update the parent theme without losing its Customization."
+msgstr ""
+
+#: lib/th-option/get-child-theme.php:6
+msgid "That's why we highly recommend you to use Child theme to make your site update proof."
+msgstr ""
+
+#: lib/th-option/get-child-theme.php:7
+msgid "Get Child Theme Now"
+msgstr ""
+
+#: lib/th-option/need-help.php:2
+msgid "Contact Support"
+msgstr ""
+
+#: lib/th-option/need-help.php:3
+msgid "If you need any help you can contact to our support team"
+msgstr ""
+
+#: lib/th-option/need-help.php:5
+msgid "Need help ?"
+msgstr ""
+
+#: lib/th-option/need-help.php:10
+msgid "Share"
+msgstr ""
+
+#: lib/th-option/need-help.php:11
+msgid "Love using this theme? Spread the word and let the world know you’ve crafted an awesome website for your store! Share your experience and showcase your stunning online presence to inspire others."
+msgstr ""
+
+#: lib/th-option/need-help.php:18
+#, php-format
+msgid "As a proud user of this amazing multipurpose theme, I'm excited to share how it's transformed my website! %s It's super versatile and easy to customize. Check out Zita by @ThemeHunk #WooCommerce #WordPress"
+msgstr ""
+
+#: lib/th-option/need-help.php:25
+msgid " Click to Tweet"
+msgstr ""
+
+#: lib/th-option/need-help.php:29
+msgid "Create a child theme"
+msgstr ""
+
+#: lib/th-option/need-help.php:30
+msgid "Before modifying theme core files. You should create child theme to make those changes update proof. Please follow this link to create child theme."
+msgstr ""
+
+#: lib/th-option/need-help.php:33
+msgid "Create Child Theme"
+msgstr ""
+
+#: lib/th-option/need-help.php:40
+msgid "Documentation"
+msgstr ""
+
+#: lib/th-option/need-help.php:41
+msgid "Our WordPress Theme is well documented, you can go with our documentation and learn to customize Zita."
+msgstr ""
+
+#: lib/th-option/need-help.php:42
+msgid " Go to docs"
+msgstr ""
+
+#: lib/th-option/sidebar.php:4
+msgid "Zita Premium Theme"
+msgstr ""
+
+#: lib/th-option/sidebar.php:7
+msgid "If you like the free version of this theme, you will LOVE the full version of Zita which includes numerous  Advanced features, Custom Sections, Section Ordering and more useful options to customize your website."
+msgstr ""
+
+#: lib/th-option/sidebar.php:8
+msgid "Upgrade To Zita Premium"
+msgstr ""
+
+#: lib/th-option/sidebar.php:12
+msgid "Why Upgrade?"
+msgstr ""
+
+#: lib/th-option/sidebar.php:13
+msgid "Upgrading to Zita Premium you will unlock dozen of unique features that will take your website to the next level. See the Comparison table for more details."
+msgstr ""
+
+#: lib/th-option/sidebar.php:14
+msgid "View Zita Premium Demo"
+msgstr ""
+
+#: lib/th-option/sidebar.php:19
+msgid "Leave us a review"
+msgstr ""
+
+#: lib/th-option/sidebar.php:20
+msgid "We would love to hear your feedback."
+msgstr ""
+
+#: lib/th-option/sidebar.php:21
+msgid "Submit Review"
+msgstr ""
+
+#: lib/th-option/sidebar.php:27
+msgid "Video Tutorials"
+msgstr ""
+
+#: lib/th-option/sidebar.php:28
+msgid "Want a guide? We have video tutorials to walk you through getting started."
+msgstr ""
+
+#: lib/th-option/sidebar.php:29
+msgid "Watch Videos"
+msgstr ""
+
+#: lib/th-option/sidebar.php:35
+msgid "Have a question, we are happy to help! Get in touch with our support team."
+msgstr ""
+
+#: lib/th-option/tab-html.php:31
+msgid "FREE THEME"
+msgstr ""
+
+#: lib/th-option/tab-html.php:36
+msgid "Recommended Plugin"
+msgstr ""
+
+#: lib/th-option/tab-html.php:37
+msgid "Demo Import"
+msgstr ""
+
+#: lib/th-option/tab-html.php:38
+msgid "Get Child Theme"
+msgstr ""
+
+#: lib/th-option/tab-html.php:39
+msgid "Free Vs Pro"
+msgstr ""
+
+#: lib/th-option/tab-html.php:40
+msgid "Help"
+msgstr ""
+
+#: lib/th-option/tab-html.php:78
+msgid "Click Here To Import Demo Content"
+msgstr ""
+
+#: lib/th-option/tab-html.php:80
+msgid "Install and activate the Zita Site Library plugin from the Recommended Plugin tab. The import button is enabled once it is active."
+msgstr ""
+
+#: lib/th-option/tab-html.php:81
+msgid "Import Demo"
+msgstr ""
+
+#: lib/th-option/th-option.php:50
+#, php-format
+msgid "Welcome To %s Theme"
+msgstr ""
+
+#: lib/th-option/th-option.php:51
+#, php-format
+msgid "%s is a fast, customizable multipurpose WordPress theme."
+msgstr ""
+
+#: lib/th-option/th-option.php:61
+msgid "You do not have sufficient permissions to access this page."
+msgstr ""
+
+#: lib/th-option/th-option.php:74
+msgid "You are not allowed to change the home page."
+msgstr ""
+
+#: lib/th-option/th-option.php:83
+msgid "Home Page"
+msgstr ""
+
+#: lib/th-option/th-option.php:99 lib/th-option/welcome.php:16
+msgid "Home Page Activated"
+msgstr ""
+
+#: lib/th-option/th-option.php:127
+msgid "This plugin cannot be activated here."
+msgstr ""
+
+#: lib/th-option/th-option.php:162
+msgid "Details & Version"
+msgstr ""
+
+#: lib/th-option/th-option.php:190
+msgid "Activated"
+msgstr ""
+
+#: lib/th-option/th-option.php:217
+msgid "Activate Now"
+msgstr ""
+
+#: lib/th-option/welcome.php:4
+msgid "1. Install Recommended Plugins"
+msgstr ""
+
+#: lib/th-option/welcome.php:5
+msgid "We highly Recommend to install ThemeHunk Customizer plugin to get all customization options in Zita theme. Also install recommended plugins available in recommended tab."
+msgstr ""
+
+#: lib/th-option/welcome.php:8
+msgid "2. Setup Home Page"
+msgstr ""
+
+#: lib/th-option/welcome.php:9
+msgid "To set up the HomePage in Zita theme, Just follow the below given Instructions."
+msgstr ""
+
+#: lib/th-option/welcome.php:10
+msgid "Use the button below to create a home page and set it as your front page in one step."
+msgstr ""
+
+#: lib/th-option/welcome.php:11
+msgid "To use an existing page instead, go to Settings > Reading > Your homepage displays > A static page."
+msgstr ""
+
+#: lib/th-option/welcome.php:19
+msgid "Set Home Page"
+msgstr ""
+
+#: lib/th-option/welcome.php:34
+msgid "Go to Doc"
+msgstr ""
+
+#: lib/th-option/welcome.php:43
+msgid "3. Customize Your Website"
+msgstr ""
+
+#: lib/th-option/welcome.php:45
+msgid "Zita theme support live customizer for home page set up. Everything visible at home page can be changed through customize panel"
+msgstr ""
+
+#: lib/th-option/welcome.php:47
+msgid "Start Customize"
+msgstr ""
+
+#: lib/th-option/welcome.php:53
+msgid "4. Customizer Links"
+msgstr ""
+
+#: lib/th-option/welcome.php:67
+msgid "Homepage Settings"
+msgstr ""
+
+#: lib/th-option/welcome.php:70
+msgid "Footer Section"
+msgstr ""
+
+#: search.php:29
+#, php-format
+msgid "Search Results for: %s"
+msgstr ""
+
+#: template-parts/content-none.php:25
+#, php-format
+msgid "Ready to publish your first post? <a href=\"%1$s\">Get started here</a>."
+msgstr ""

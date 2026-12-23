@@ -3,14 +3,15 @@ Theme Name: Zita
 Theme URI: https://themehunk.com/zita-pro-wordpress-theme/
 Author: themehunk
 Description: Zita is a super fast and highly customizable elementor theme. Best Suitable for creating any type of website such a shoppin, corporate, store, agency, blog, portfolio, restaurant, wedding, construction, hospital, school, interior, car workshop, life coach, wine shop, barber shop, furniture shop, yoga, resume, charity, digital marketing etc. Zita includes 8 unique header layout and 8 footer widget layout which makes it extremely powerful. Zita works with any of your favourite page builder like Elementor, Visual Composer, Beaver Builder, SiteOrigin, Divi, Brizy etc. Some more amazing feature are Woocommerce ready, RTL Ready, Full Responsive, Edit settings in tablet & mobile, Top header, Bottom header, Top footer, Bottom Footer, Transparent Header. Looking for perfect base theme? Looking for perfect multipurpose theme? No need to Look further! Just go with Zita demos:https://zitademo.wpzita.com/popular-business/. Zita is built with best SEO practice and best friend of Woocommerce and Elementor.
-Version: 1.7.1
+Version: 1.8.0
 Requires at least: 5.0
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 5.5
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.en.html
 Tags: two-columns, right-sidebar, block-patterns, custom-menu, custom-background, editor-style, translation-ready, full-width-template, flexible-header, sticky-post, theme-options, one-column, e-commerce, blog, photography, threaded-comments, custom-colors
 Text Domain: zita
+Domain Path: /languages
 
 This theme, like WordPress, is licensed under the GPL.
 Use it to make something cool, have fun, and share what you've learned with others.
@@ -20,12 +21,14 @@ Use it to make something cool, have fun, and share what you've learned with othe
   src: url('third-party/fonts/WorkSans-Medium.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
+  font-display: swap;
 }
 @font-face {
   font-family: 'Nunito-Medium';
   src: url('third-party/fonts/Nunito-Medium.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
+  font-display: swap;
 }
 :root {
   --font-main: 'Nunito-Medium', sans-serif;
@@ -7085,4 +7088,577 @@ margin-bottom:10px;
 .price,
 .price span{
     font-family: var(--font-heading);
+}
+
+/* Visible keyboard focus; mouse clicks are unaffected. */
+body :focus-visible,
+body [type="submit"]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+#content[tabindex="-1"]:focus-visible {
+  outline: 0;
+}
+.error-404 h1 {
+  font-size: 28px;
+  line-height: 1.3;
+}
+.error-404 h2 {
+  font-size: 26px;
+  line-height: 1.4;
+}
+/* WooCommerce cart and checkout blocks: same accent as the theme's other buttons. */
+.wc-block-cart .wc-block-cart__submit-button,
+.wc-block-checkout .wc-block-components-checkout-place-order-button {
+  background-color: var(--wp--preset--color--zita-primary, #006799);
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/*--------------------------------------------------------------
+Comments: list, replies and form (posts, pages and product reviews)
+--------------------------------------------------------------*/
+:root {
+  --zita-accent: var(--wp--preset--color--zita-primary, #006799);
+  --zita-line: rgba(0, 0, 0, 0.1);
+  --zita-radius: 8px;
+}
+#comments h2.comments-title,
+#respond .comment-reply-title {
+  display: block;
+  font-size: 22px;
+  line-height: 1.35;
+  margin-bottom: 20px;
+}
+#comments .comment-reply-title small {
+  font-size: 14px;
+  margin-inline-start: 10px;
+}
+#comments ol.comment-list,
+#comments ol.comment-list ol.children {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+#comments ol.comment-list ol.children {
+  margin-inline-start: 32px;
+}
+#comments .comment-list li {
+  margin: 0;
+}
+.boxed #comments,
+.contentbox #comments,
+.boxed #comments:before,
+.contentbox #comments:before {
+  border-radius: var(--zita-radius);
+}
+#content.site-content #comments .comment-list .comment-body {
+  border: 1px solid var(--zita-line);
+  border-radius: var(--zita-radius);
+  margin: 0 0 16px;
+  overflow-wrap: anywhere;
+  padding: 20px;
+}
+#content.site-content #comments .comment-list .bypostauthor > .comment-body {
+  border-inline-start: 3px solid var(--zita-accent);
+}
+#comments .comment-list .comment-meta {
+  min-height: 48px;
+  padding-inline-start: 62px;
+}
+#comments .comment-list .comment-author,
+#comments .comment-list .comment-metadata,
+#comments .comment-list .comment-content,
+#comments .comment-list .reply,
+#comments .comment-list .comment-meta .fn {
+  float: none;
+  width: auto;
+}
+#comments .comment-list .comment-author {
+  position: static;
+}
+#comments .comment-list .comment-author .avatar {
+  border-radius: 50%;
+  height: 48px;
+  inset-inline-start: 0;
+  position: absolute;
+  top: 0;
+  width: 48px;
+}
+#comments .comment-list .comment-meta .fn {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+#comments .comment-list .comment-metadata {
+  font-size: 13px;
+  line-height: 1.5;
+}
+#comments .comment-list .comment-metadata a {
+  color: #6b6b6b;
+}
+#comments .comment-list .edit-link {
+  margin-inline-start: 8px;
+}
+#comments .comment-list .comment-content {
+  line-height: 1.7;
+  margin-top: 14px;
+}
+#comments .comment-list .comment-content > :last-child {
+  margin-bottom: 0;
+}
+#comments .comment-awaiting-moderation {
+  display: block;
+  font-size: 14px;
+  margin-top: 8px;
+}
+#comments .comment-reply-link {
+  border: 1px solid var(--zita-line);
+  border-radius: 999px;
+  display: inline-block;
+  font-size: 13px;
+  line-height: 1.4;
+  margin-top: 14px;
+  padding: 5px 16px;
+}
+#comments .comment-reply-link:hover,
+#comments .comment-reply-link:focus {
+  background: var(--zita-accent);
+  border-color: var(--zita-accent);
+  color: #fff;
+  text-decoration: none;
+}
+#comments .no-comments {
+  border: 1px solid var(--zita-line);
+  border-radius: var(--zita-radius);
+  padding: 14px 20px;
+}
+#respond.comment-respond {
+  padding: 16px 0 0;
+}
+#comments .comment-list #respond.comment-respond {
+  float: none;
+  padding: 4px 0 24px;
+}
+#respond #commentform {
+  display: grid;
+  gap: 18px 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#respond #commentform > * {
+  grid-column: 1 / -1;
+  margin: 0;
+  min-width: 0;
+}
+#respond #commentform > .comment-form-author,
+#respond #commentform > .comment-form-email {
+  grid-column: auto;
+}
+#respond #commentform .comment-notes,
+#respond.comment-respond #commentform .logged-in-as {
+  font-size: 14px;
+  margin: 0;
+}
+#respond #commentform .comment-form-rating > label,
+#respond #commentform p:not(.comment-form-cookies-consent) > label {
+  display: block;
+  float: none;
+  font-size: 15px;
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+#respond #commentform .required {
+  color: #b32d2e;
+}
+#respond #commentform input[type="text"],
+#respond #commentform input[type="email"],
+#respond #commentform input[type="url"],
+#respond #commentform textarea {
+  background: #fff;
+  border: 1px solid #8c8f94;
+  border-radius: 6px;
+  box-shadow: none;
+  color: #333;
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0;
+  min-height: 46px;
+  padding: 10px 14px;
+  width: 100%;
+}
+#respond #commentform textarea {
+  height: 160px;
+  resize: vertical;
+}
+#respond #commentform input:not([type="submit"]):not([type="checkbox"]):focus,
+#respond #commentform textarea:focus {
+  border-color: var(--zita-accent);
+  box-shadow: 0 0 0 1px var(--zita-accent);
+  outline: 2px solid transparent;
+}
+#respond #commentform .comment-form-cookies-consent {
+  align-items: flex-start;
+  display: flex;
+  gap: 10px;
+}
+#respond #commentform .comment-form-cookies-consent input {
+  flex: none;
+  margin: 4px 0 0;
+}
+#respond #commentform .comment-form-cookies-consent label {
+  font-size: 14px;
+  line-height: 1.6;
+}
+#respond.comment-respond #submit {
+  border-radius: 6px;
+  margin: 0;
+}
+.woocommerce div.product #reviews #review_form_wrapper {
+  margin-left: 0;
+}
+.woocommerce #reviews #comments ol.commentlist li img.avatar {
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+}
+.woocommerce #reviews #comments ol.commentlist li .comment-text {
+  border: 1px solid var(--zita-line);
+  border-radius: var(--zita-radius);
+  padding: 16px 20px;
+}
+
+/*--------------------------------------------------------------
+Sidebar widgets
+--------------------------------------------------------------*/
+#content #sidebar-primary.sidebar.widget-area section.widget {
+  margin-bottom: 24px;
+}
+body.boxed #content.site-content #sidebar-primary.sidebar.widget-area section.widget,
+body #content.site-content.boxed #sidebar-primary.sidebar.widget-area section.widget {
+  border: 1px solid var(--zita-line);
+  border-radius: var(--zita-radius);
+  padding: 24px;
+}
+body #content #sidebar-primary.sidebar.widget-area section.widget:before {
+  border-radius: inherit;
+}
+#sidebar-primary .widget-title,
+#sidebar-primary .widget_block h2.wp-block-heading {
+  border-bottom: 1px solid var(--zita-line);
+  font-size: 19px;
+  line-height: 1.35;
+  margin: 0 0 14px;
+  padding-bottom: 12px;
+  position: relative;
+}
+#sidebar-primary .widget-title:after,
+#sidebar-primary .widget_block h2.wp-block-heading:after {
+  background: var(--zita-accent);
+  bottom: -1px;
+  content: "";
+  height: 2px;
+  inset-inline-start: 0;
+  position: absolute;
+  width: 40px;
+}
+/* Link lists; product lists keep their WooCommerce layout. */
+#sidebar-primary .widget:not(.woocommerce) .zita-widget-content li:not([class*="product"]):not([class*="social"]) {
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+}
+#sidebar-primary .widget:not(.woocommerce) .zita-widget-content li + li:not([class*="product"]):not([class*="social"]),
+#sidebar-primary .widget:not(.woocommerce) .zita-widget-content li li:not([class*="product"]):not([class*="social"]) {
+  border-top: 1px solid var(--zita-line);
+  margin-top: 10px;
+  padding-top: 10px;
+}
+#sidebar-primary .widget .zita-widget-content ul,
+#sidebar-primary .widget .zita-widget-content ol {
+  margin-bottom: 0;
+}
+#sidebar-primary .widget .children,
+#sidebar-primary .widget .sub-menu {
+  padding-inline-start: 16px;
+}
+#sidebar-primary .widget li a:hover,
+#sidebar-primary .widget li a:focus {
+  color: var(--zita-accent);
+}
+#sidebar-primary .post-date,
+#sidebar-primary .rss-date,
+#sidebar-primary .wp-block-latest-posts__post-date,
+#sidebar-primary .wp-block-latest-comments__comment-date {
+  color: #6b6b6b;
+  display: block;
+  font-size: 13px;
+}
+#sidebar-primary select {
+  background: #fff;
+  border: 1px solid #8c8f94;
+  border-radius: 6px;
+  font-size: 15px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  width: 100%;
+}
+#sidebar-primary .wp-block-search__label {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+#sidebar-primary .wp-block-search__button-outside .wp-block-search__inside-wrapper {
+  gap: 8px;
+}
+#sidebar-primary .wp-block-search__input,
+#sidebar-primary input#s {
+  background: #fff;
+  border: 1px solid #8c8f94;
+  border-radius: 6px;
+  font-size: 15px;
+  height: 44px;
+  min-width: 0;
+  padding: 0 14px;
+}
+#sidebar-primary .wp-block-search__inside-wrapper .wp-block-search__button {
+  border-radius: 6px;
+  margin: 0;
+  min-height: 44px;
+  padding: 0 16px;
+}
+#sidebar-primary #searchform .form-content:before,
+#sidebar-primary #searchform input[type="submit"] {
+  height: 44px;
+  line-height: 44px;
+}
+#sidebar-primary .tagcloud,
+#sidebar-primary .wp-block-tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#sidebar-primary .tagcloud a,
+#sidebar-primary .wp-block-tag-cloud a {
+  border: 1px solid var(--zita-line);
+  border-radius: 999px;
+  font-size: 13px !important; /* WordPress prints inline sizes. */
+  line-height: 1.4;
+  margin: 0;
+  padding: 5px 14px;
+}
+#sidebar-primary .tagcloud a:hover,
+#sidebar-primary .tagcloud a:focus,
+#sidebar-primary .wp-block-tag-cloud a:hover,
+#sidebar-primary .wp-block-tag-cloud a:focus {
+  background: var(--zita-accent);
+  border-color: var(--zita-accent);
+  color: #fff;
+  text-decoration: none;
+}
+#sidebar-primary .wp-calendar-table {
+  text-align: center;
+  width: 100%;
+}
+#sidebar-primary .wp-calendar-table th,
+#sidebar-primary .wp-calendar-table td {
+  padding: 6px 2px;
+}
+@media screen and (max-width: 767px) {
+  .site-content #sidebar-primary {
+    max-width: none;
+  }
+}
+@media screen and (max-width: 600px) {
+  #comments ol.comment-list ol.children {
+    margin-inline-start: 14px;
+  }
+  #content.site-content #comments .comment-list .comment-body {
+    padding: 16px;
+  }
+  #respond #commentform {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/*--------------------------------------------------------------
+Post and page content: default HTML elements
+Sizes and colours set in the Customizer are left alone.
+--------------------------------------------------------------*/
+#content :is(.content-area .entry-content, .woocommerce-Tabs-panel--description) > p,
+.single-post #content .content-area .entry-content > .wp-block-group > p {
+  margin-bottom: 20px;
+}
+#content :is(.entry-content, .woocommerce-Tabs-panel--description) > :is(h1, h2, h3, h4, h5, h6) {
+  margin: 36px 0 14px;
+}
+/* Text wrapped in a Group block. */
+#content :is(.entry-content, .woocommerce-Tabs-panel--description) > .wp-block-group > :is(ul, ol, figure, blockquote, pre, table) + :is(h2, h3, h4, h5, h6),
+.single-post #content :is(.entry-content, .woocommerce-Tabs-panel--description) > .wp-block-group > * + :is(h2, h3, h4, h5, h6) {
+  margin: 36px 0 14px;
+}
+#content :is(.entry-content, .woocommerce-Tabs-panel--description) > :is(h1, h2, h3, h4, h5, h6):first-child {
+  margin-top: 0;
+}
+#content :is(.entry-content, .woocommerce-Tabs-panel--description) > :is(h1, h2, h3, h4, h5, h6) + :is(h2, h3, h4, h5, h6) {
+  margin-top: 0;
+}
+#content :is(.entry-content, .woocommerce-Tabs-panel--description) :is(p, li, td, blockquote, figcaption) :is(strong, b) {
+  font-family: inherit;
+  font-weight: 700;
+}
+#content :is(.entry-content, .woocommerce-Tabs-panel--description) :is(p, li, td) a:not([class]) {
+  text-decoration: underline !important; /* The base link rule uses !important. */
+  text-decoration-thickness: 1px !important;
+  text-underline-offset: 3px;
+}
+#content :is(.entry-content, .woocommerce-Tabs-panel--description) :is(p, li, td) a:not([class]):hover {
+  text-decoration-thickness: 2px !important;
+}
+
+/* Lists */
+#content :is(.entry-content, .entry-content > .wp-block-group, .woocommerce-Tabs-panel--description) > :is(ul, ol):not([class]),
+#content :is(.entry-content, .woocommerce-Tabs-panel--description) :is(ul, ol).wp-block-list {
+  margin: 0 0 24px;
+  padding-inline-start: 26px;
+}
+#content :is(.entry-content, .entry-content > .wp-block-group, .woocommerce-Tabs-panel--description) > :is(ul, ol):not([class]) li,
+#content :is(.entry-content, .woocommerce-Tabs-panel--description) .wp-block-list li {
+  line-height: 1.75;
+  margin-bottom: 8px;
+  padding-inline-start: 4px;
+}
+#content :is(.entry-content, .entry-content > .wp-block-group, .woocommerce-Tabs-panel--description) > :is(ul, ol):not([class]) li:last-child,
+#content :is(.entry-content, .woocommerce-Tabs-panel--description) .wp-block-list li:last-child {
+  margin-bottom: 0;
+}
+#content :is(.entry-content, .entry-content > .wp-block-group, .woocommerce-Tabs-panel--description) > :is(ul, ol):not([class]) li::marker,
+#content :is(.entry-content, .woocommerce-Tabs-panel--description) .wp-block-list li::marker {
+  color: var(--zita-accent);
+}
+#content :is(.entry-content, .entry-content > .wp-block-group, .woocommerce-Tabs-panel--description) > :is(ul, ol):not([class]) :is(ul, ol),
+#content :is(.entry-content, .woocommerce-Tabs-panel--description) .wp-block-list :is(ul, ol) {
+  margin: 8px 0 0;
+  padding-inline-start: 24px;
+}
+#content :is(.entry-content, .entry-content > .wp-block-group, .woocommerce-Tabs-panel--description) > ul:not([class]) ul,
+#content :is(.entry-content, .woocommerce-Tabs-panel--description) .wp-block-list ul {
+  list-style-type: circle;
+}
+#content :is(.entry-content, .entry-content > .wp-block-group, .woocommerce-Tabs-panel--description) > dl {
+  margin: 0 0 24px;
+}
+#content :is(.entry-content, .entry-content > .wp-block-group, .woocommerce-Tabs-panel--description) > dl dt {
+  font-weight: 700;
+}
+#content :is(.entry-content, .entry-content > .wp-block-group, .woocommerce-Tabs-panel--description) > dl dd {
+  border-inline-start: 2px solid var(--zita-line);
+  margin: 4px 0 16px;
+  padding-inline-start: 16px;
+}
+
+/* Quotes */
+#content :is(.entry-content, .entry-content > .wp-block-group, .woocommerce-Tabs-panel--description) > blockquote,
+#content :is(.entry-content, .woocommerce-Tabs-panel--description) .wp-block-quote:not(.is-style-plain) {
+  background: rgba(0, 0, 0, 0.025);
+  border: 0;
+  border-inline-start: 4px solid var(--zita-accent);
+  border-radius: 0 var(--zita-radius) var(--zita-radius) 0;
+  font-size: 1.1em;
+  line-height: 1.7;
+  margin: 28px 0;
+  padding: 20px 24px;
+}
+#content :is(.entry-content, .woocommerce-Tabs-panel--description) blockquote > :last-child {
+  margin-bottom: 0;
+}
+#content :is(.entry-content, .woocommerce-Tabs-panel--description) blockquote cite {
+  display: block;
+  font-size: 0.85em;
+  font-style: normal;
+  margin-top: 10px;
+}
+
+/* Code */
+#content :is(.entry-content, .woocommerce-Tabs-panel--description) :is(code, kbd, samp, pre):not(.wp-block-verse) {
+  font-family: Consolas, Monaco, "Courier New", monospace;
+}
+#content :is(.entry-content, .woocommerce-Tabs-panel--description) :is(p, li, td) > :is(code, kbd, samp) {
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 4px;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+  padding: 2px 6px;
+}
+#content :is(.entry-content, .entry-content > .wp-block-group, .woocommerce-Tabs-panel--description) > pre {
+  background: #f6f7f7;
+  border: 1px solid var(--zita-line);
+  border-radius: var(--zita-radius);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0 0 24px;
+  padding: 18px 20px;
+}
+
+/* Tables: low specificity, so the block's own alignment and colours win. */
+:where(#content .entry-content .wp-block-table) table td,
+:where(#content .entry-content .wp-block-table) table th,
+:where(#content :is(.entry-content, .entry-content > .wp-block-group)) > table td,
+:where(#content :is(.entry-content, .entry-content > .wp-block-group)) > table th {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  line-height: 1.6;
+  padding: 12px 14px;
+  text-align: start;
+}
+#content :is(.entry-content, .entry-content > .wp-block-group, .woocommerce-Tabs-panel--description) > :is(table, .wp-block-table) {
+  margin: 0 0 24px;
+}
+
+/* Media, separators and toggles */
+#content :is(.entry-content, .entry-content > .wp-block-group, .woocommerce-Tabs-panel--description) > :is(figure, .wp-block-image, .wp-block-gallery, .wp-block-embed):not(.alignleft):not(.alignright):not(.wp-block-table) {
+  margin-bottom: 28px;
+  margin-top: 28px;
+}
+#content :is(.entry-content, .woocommerce-Tabs-panel--description) figcaption {
+  color: #6b6b6b;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-top: 8px;
+}
+#content :is(.entry-content, .entry-content > .wp-block-group, .woocommerce-Tabs-panel--description) > hr {
+  border: 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+  margin: 36px auto;
+}
+#content :is(.entry-content, .entry-content > .wp-block-group, .woocommerce-Tabs-panel--description) > details {
+  border: 1px solid var(--zita-line);
+  border-radius: var(--zita-radius);
+  margin: 0 0 16px;
+  padding: 14px 18px;
+}
+#content :is(.entry-content, .entry-content > .wp-block-group, .woocommerce-Tabs-panel--description) > details > summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+#content :is(.entry-content, .entry-content > .wp-block-group, .woocommerce-Tabs-panel--description) > details[open] > summary {
+  margin-bottom: 10px;
+}
+#content :is(.entry-content, .woocommerce-Tabs-panel--description) > :first-child {
+  margin-top: 0;
+}
+#content :is(.entry-content, .woocommerce-Tabs-panel--description) > :last-child {
+  margin-bottom: 0;
+}
+@media screen and (max-width: 767px) {
+  #content :is(.entry-content, .entry-content > .wp-block-group, .woocommerce-Tabs-panel--description) > table {
+    display: block;
+    overflow-x: auto;
+  }
 }

@@ -70,7 +70,15 @@
 	$block_patterns = apply_filters( 'zita_block_patterns', $block_patterns );
 
 	foreach ( $block_patterns as $block_pattern ) {
-		$pattern_file = get_theme_file_path( '/patterns/' . $block_pattern . '.php' );
+		// A child theme may override a pattern in its own patterns/ folder. The theme's files live outside
+		// patterns/ because WordPress would register that folder again as blank duplicates.
+		$pattern_file = get_stylesheet_directory() . '/patterns/' . $block_pattern . '.php';
+		if ( get_stylesheet_directory() === get_template_directory() || ! file_exists( $pattern_file ) ) {
+			$pattern_file = get_template_directory() . '/inc/block-patterns/' . $block_pattern . '.php';
+		}
+		if ( ! file_exists( $pattern_file ) ) {
+			continue;
+		}
 
 		register_block_pattern(
 			'zita/' . $block_pattern,

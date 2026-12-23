@@ -27,11 +27,11 @@ if ( post_password_required() ) {
 	if ( have_comments() ) : ?>
 		<h2 class="comments-title">
 			<?php
-			$comment_count = get_comments_number();
+			$comment_count = (int) get_comments_number();
 			if ( 1 === $comment_count ) {
 				printf(
 					/* translators: 1: title. */
-					esc_html_e( 'One thought on &ldquo;%1$s&rdquo;', 'zita' ),
+					esc_html__( 'One thought on &ldquo;%1$s&rdquo;', 'zita' ),
 					'<span>' . get_the_title() . '</span>'
 				);
 			} else {
@@ -45,21 +45,21 @@ if ( post_password_required() ) {
 			?>
 		</h2><!-- .comments-title -->
 
-		<div class="thunk-comment-paginate">
-			    <?php 
-			    //Create pagination links for the comments on the current post.
-			    paginate_comments_links();
-			    ?> 
-		</div>
-
 		<ol class="comment-list">
 			<?php
 				wp_list_comments( array(
 					'style'      => 'ol',
-					'short_ping' => true,
+					'short_ping'  => true,
+					'avatar_size' => 48,
 				) );
 			?>
 		</ol><!-- .comment-list -->
+
+		<?php if ( get_comment_pages_count() > 1 && get_option( 'page_comments' ) ) : ?>
+			<nav class="thunk-comment-paginate" aria-label="<?php esc_attr_e( 'Comments', 'zita' ); ?>">
+				<?php paginate_comments_links(); ?>
+			</nav>
+		<?php endif; ?>
 
 		<?php 
 

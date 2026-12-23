@@ -8,59 +8,51 @@
  * @since       Zita 1.0.0
  */
 // related post by category
-function zita_get_related_sigle_post_by_optn(){
-global $post; if(wp_get_post_categories($post->ID)!=null && wp_get_post_tags( $post->ID )!=null ):?>
-<div class="zita-related-post"> 
+function zita_get_related_sigle_post_by_optn() {
+	$post_id = get_queried_object_id();
+	$args    = array(
+		'post__not_in'        => array( $post_id ),
+		'post_status'         => 'publish',
+		'meta_key'            => '_thumbnail_id',
+		'posts_per_page'      => 3,
+		'no_found_rows'       => true,
+		'ignore_sticky_posts' => true,
+	);
+	if ( 'tag' === get_theme_mod( 'zita_single_related_post_option', 'category' ) ) {
+		$terms           = wp_get_post_tags( $post_id, array( 'fields' => 'ids' ) );
+		$args['tag__in'] = $terms;
+	} else {
+		$terms                = wp_get_post_categories( $post_id );
+		$args['category__in'] = $terms;
+	}
+	if ( empty( $terms ) || is_wp_error( $terms ) ) {
+		return;
+	}
+	$my_query = new WP_Query( $args );
+	if ( ! $my_query->have_posts() ) {
+		return;
+	}
+	?>
+<div class="zita-related-post">
 <ul>
-<?php 
-    
-    if(get_theme_mod('zita_single_related_post_option')=='category'):
-     $args = array(
-               'category__in' => wp_get_post_categories($post->ID),
-               'post__not_in' => array($post->ID),
-               'post_status' => array('publish'),                         
-               'meta_key' => '_thumbnail_id',
-               'posts_per_page' => 3,
-            );
-   else:
-    $tags = wp_get_post_tags( $post->ID );    
-        if ( $tags ) {
-            foreach ( $tags as $tag ){   
-               $tagID[] = $tag->term_id;
-
-            }
-    $args = array(
-               'tag__in' => $tagID,
-               'post__not_in' => array($post->ID),
-               'post_status' => array('publish'),                         
-               'meta_key' => '_thumbnail_id',
-               'posts_per_page' => 3,
-            );
-   }
-  endif;
-        $my_query = new WP_Query($args);
-        if ($my_query->have_posts()) {
-            while ($my_query->have_posts()) : $my_query->the_post();
-                ?>
-               <li class="zta-related-thumbnail">
-                    <div class="zta-related-thumbnail-size">
-                        <?php
-                       if ((function_exists('has_post_thumbnail')) && (has_post_thumbnail())) {
-                            ?>
-                            <a href="<?php the_permalink(); ?>"><?php the_post_thumbnail('post-thumbnails'); ?></a>
-                            <?php
-                        } ?>
-                      </div>
-                    <h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
-                </li>
-                <?php
-            endwhile;
-        }
-    wp_reset_postdata(); // to use the original query again
-    ?>
+	<?php
+	while ( $my_query->have_posts() ) :
+		$my_query->the_post();
+		?>
+	<li class="zta-related-thumbnail">
+		<div class="zta-related-thumbnail-size">
+			<a href="<?php the_permalink(); ?>" aria-label="<?php the_title_attribute(); ?>"><?php the_post_thumbnail( 'post-thumbnails' ); ?></a>
+		</div>
+		<h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
+	</li>
+		<?php
+	endwhile;
+	wp_reset_postdata();
+	?>
 </ul>
 </div>
-<?php endif;} 
+	<?php
+}
 /**
  * Prints HTML with meta information for the current post-date/time and author.
  */

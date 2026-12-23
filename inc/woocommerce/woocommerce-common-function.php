@@ -162,8 +162,8 @@ if ( ! function_exists( 'zita_woo_woocommerce_shop_product_content' ) ){
 // search widget style
 if ( ! function_exists( 'zita_custom_product_searchform' ) ){
 function zita_custom_product_searchform( $form ){
-    get_search_form();
- 
+    // Theme-styled form, limited to products.
+    return str_replace( '</form>', '<input type="hidden" name="post_type" value="product" /></form>', get_search_form( false ) );
   }
 }
 /**********************/
@@ -256,11 +256,11 @@ add_filter('woocommerce_add_to_cart_fragments', 'woocommerce_add_to_cart_total_f
 function woocommerce_add_to_cart_total_fragments( $fragments ){
 
        global $woocommerce;
-  $ordertotal       = wp_kses_data( $woocommerce->cart->get_total() );
+  $ordertotal       = $woocommerce->cart->get_total();
    ob_start();
    ?>
 
-   <span class="cart-total"><?php echo  esc_html($ordertotal); ?></span>
+   <span class="cart-total"><?php echo wp_kses_post( $ordertotal ); ?></span>
 
  <?php $fragments['span.cart-total'] = ob_get_clean();
 
@@ -271,9 +271,27 @@ function woocommerce_add_to_cart_total_fragments( $fragments ){
 // Plus Minus Quantity Buttons @ WooCommerce Single Product Page
 add_action( 'woocommerce_before_add_to_cart_quantity', 'zita_display_quantity_plus',10,2 );
 function zita_display_quantity_plus(){
-    echo '<div class="zita-quantity"><button type="button" class="plus" >+</button>';
+    echo '<div class="zita-quantity"><button type="button" class="plus" aria-label="' . esc_attr__( 'Increase quantity', 'zita' ) . '">+</button>';
 }
 add_action( 'woocommerce_after_add_to_cart_quantity', 'zita_display_quantity_minus',10,2 );
 function zita_display_quantity_minus(){
-    echo '<button type="button" class="minus" >-</button></div>';
+    echo '<button type="button" class="minus" aria-label="' . esc_attr__( 'Decrease quantity', 'zita' ) . '">-</button></div>';
 }
+
+if ( ! function_exists( 'zita_woo_show_page_title' ) ) {
+	/**
+	 * Avoid a second <h1> when the page header already prints the archive title.
+	 *
+	 * @since 1.8.0
+	 * @param bool $show Whether WooCommerce prints its title.
+	 * @return bool
+	 */
+	function zita_woo_show_page_title( $show ) {
+		$post_id = get_the_ID();
+		if ( $post_id && get_theme_mod( 'zita_page_header_enable', false ) && 'on' !== get_post_meta( $post_id, 'zita_disable_page_header_dyn', true ) ) {
+			return false;
+		}
+		return $show;
+	}
+}
+add_filter( 'woocommerce_show_page_title', 'zita_woo_show_page_title' );

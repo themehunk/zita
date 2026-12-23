@@ -1,7 +1,7 @@
 <?php 
 // Remove current-menu-item class from menu items with # links
 add_filter('nav_menu_css_class', function ($classes, $item) {
-    if (strpos($item->url, '#') !== false) {
+    if ( isset( $item->url ) && false !== strpos( (string) $item->url, '#' ) ) {
         $classes = array_diff($classes, [
             'current-menu-item',
             'current_page_item'
@@ -255,7 +255,7 @@ if ( ! function_exists( 'zita_responsive_spacing' ) ) {
 		} elseif ( is_numeric( $option ) ) {
 			$spacing = zita_get_css_value( $option );
 		} else {
-			$spacing = ( ! is_array( $option ) ) ? $font : '';
+			$spacing = ( ! is_array( $option ) ) ? $option : '';
 		}
 
 		return $spacing;
@@ -341,7 +341,7 @@ if ( ! function_exists( 'zita_check_is_ie' ) ) :
 
 		$is_ie = false;
 
-		$ua = htmlentities( $_SERVER['HTTP_USER_AGENT'], ENT_QUOTES, 'UTF-8' );
+		$ua = isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '';
 		if ( strpos( $ua, 'Trident/7.0' ) !== false ) {
 			$is_ie = true;
 		}
@@ -386,7 +386,7 @@ if ( ! function_exists( 'zita_replace_header_attr' ) ) :
 			$attr['srcset'] = '';
 			if ( apply_filters( 'zita_main_header_retina', true ) && '' !== $retina_logo ) {
 				$cutom_logo     = wp_get_attachment_image_src( $custom_logo_id, 'full' );
-				$cutom_logo_url = $cutom_logo[0];
+				$cutom_logo_url = $cutom_logo ? $cutom_logo[0] : $attr['src'];
 
 				if (zita_check_is_ie() ){
 					// Replace header logo url to retina logo url.
@@ -459,34 +459,37 @@ $class_original='original-social-icon';
 }else{
 $class_original='';	
 }
-$social.='<ul class="social-icon ' .esc_attr($class_original). ' ">'.zita_display_customizer_shortcut('zita-social-icon');
+ob_start();
+zita_display_customizer_shortcut( 'zita-social-icon' );
+$shortcut = ob_get_clean();
+$social.='<ul class="social-icon ' .esc_attr($class_original). ' ">' . $shortcut;
 if($f_link = get_theme_mod('social_link_facebook','#')) :
-	$social.='<li><a target="_blank" href="'.esc_url($f_link).'" aria-label="facebook"><i class="fa fa-facebook"></i></a></li>';
+	$social.='<li><a target="_blank" rel="noopener noreferrer" href="'.esc_url($f_link).'" aria-label="facebook"><i class="fa fa-facebook"></i></a></li>';
 endif;
 if($l_link = get_theme_mod('social_link_linkedin','#')) :
-	$social.='<li><a target="_blank" href="'.esc_url($l_link).'" aria-label="linkedin"><i class="fa fa-linkedin"></i></a></li>';
+	$social.='<li><a target="_blank" rel="noopener noreferrer" href="'.esc_url($l_link).'" aria-label="linkedin"><i class="fa fa-linkedin"></i></a></li>';
 endif;
 if($p_link = get_theme_mod('social_link_pintrest','#')) :
-	$social.='<li><a target="_blank" href="'.esc_url($p_link).'" aria-label="pintrest"><i class="fa fa-pinterest"></i></a></li>';
+	$social.='<li><a target="_blank" rel="noopener noreferrer" href="'.esc_url($p_link).'" aria-label="pinterest"><i class="fa fa-pinterest"></i></a></li>';
 endif;
 if($t_link = get_theme_mod('social_link_twitter','#')) :
-	$social.='<li><a target="_blank" href="'.esc_url($t_link).'" aria-label="twitter"><i class="fa fa-twitter"></i></a></li>';
+	$social.='<li><a target="_blank" rel="noopener noreferrer" href="'.esc_url($t_link).'" aria-label="twitter"><i class="fa fa-twitter"></i></a></li>';
 endif;
 if($insta_link = get_theme_mod('social_link_insta','#')) :
-	$social.='<li><a target="_blank" href="'.esc_url($insta_link).'" aria-label="instagram"><i class="fa fa-instagram"></i></a></li>';
+	$social.='<li><a target="_blank" rel="noopener noreferrer" href="'.esc_url($insta_link).'" aria-label="instagram"><i class="fa fa-instagram"></i></a></li>';
 endif;
 if($tum_link = get_theme_mod('social_link_tumblr','#')) :
-	$social.='<li><a target="_blank" href="'.esc_url($tum_link).'" aria-label="tumblr"><i class="fa fa-tumblr"></i></a></li>';
+	$social.='<li><a target="_blank" rel="noopener noreferrer" href="'.esc_url($tum_link).'" aria-label="tumblr"><i class="fa fa-tumblr"></i></a></li>';
 endif;
 if($y_link = get_theme_mod('social_link_youtube','#')) :
-	$social.='<li><a target="_blank" href="'.esc_url($y_link).'" aria-label="youtube"><i class="fa fa-youtube-play"></i></a></li>';
+	$social.='<li><a target="_blank" rel="noopener noreferrer" href="'.esc_url($y_link).'" aria-label="youtube"><i class="fa fa-youtube-play"></i></a></li>';
 endif;
 if($stumb_link = get_theme_mod('social_link_stumbleupon','#')):
-	$social.='<li><a target="_blank" href="'.esc_url($stumb_link).'" aria-label="stumbleupon">
+	$social.='<li><a target="_blank" rel="noopener noreferrer" href="'.esc_url($stumb_link).'" aria-label="stumbleupon">
 	 <i class="fa fa-stumbleupon"></i></a></li>';
 endif;
 if($dribble_link = get_theme_mod('social_link_dribble','#')):
-	$social.='<li><a target="_blank" href="'.esc_url($dribble_link).'" aria-label="dribble">
+	$social.='<li><a target="_blank" rel="noopener noreferrer" href="'.esc_url($dribble_link).'" aria-label="dribbble">
 	 <i class="fa fa-dribbble"></i></a></li>';
 endif;
 $social.='</ul>';
@@ -598,65 +601,87 @@ function zita_display_customizer_shortcut( $class_name ){
         </span>';
 }
 
+/**
+ * Fill an empty shop sidebar with default filters, once.
+ *
+ * Runs a single time per site, so widgets removed later are not put back, and
+ * existing WooCommerce widgets used elsewhere are never overwritten.
+ */
 function zita_default_zita_woo_sidebar_widgets() {
-    // 1. Pehle check karein ki sidebar active hai ya usme widgets hain
-    if ( is_active_sidebar( 'zita-woo-shop-sidebar' ) ) {
-        return; // Agar sidebar khali nahi hai, toh code aage nahi chalega
-    }
+	if ( ! class_exists( 'WooCommerce' ) || get_option( 'zita_woo_sidebar_seeded' ) ) {
+		return;
+	}
+	update_option( 'zita_woo_sidebar_seeded', 1 );
 
-    $sidebars_widgets = get_option( 'sidebars_widgets', array() );
+	$sidebars_widgets = get_option( 'sidebars_widgets', array() );
+	if ( ! empty( $sidebars_widgets['zita-woo-shop-sidebar'] ) ) {
+		return;
+	}
 
-    // 2. Double check: Agar database array me bhi zita-woo-shop-sidebar khali hai
-    if ( empty( $sidebars_widgets['zita-woo-shop-sidebar'] ) ) {
-        
-        // Default Filters Assign Karein
-        $sidebars_widgets['zita-woo-shop-sidebar'] = array(
-            'woocommerce_price_filter-1',
-            'woocommerce_product_categories-1',
-            'woocommerce_layered_nav_filters-1',
-            'woocommerce_rating_filter-1',
-            'woocommerce_layered_nav-1'
-        );
-        
-        // 3. Sidebars Update Karein
-        update_option( 'sidebars_widgets', $sidebars_widgets );
-        
-        // 4. Widget Options Setup
-        // Price Filter
-        $price_filter = get_option( 'widget_woocommerce_price_filter', array() );
-        $price_filter[1] = array( 'title' => 'Filter by Price' );
-        update_option( 'widget_woocommerce_price_filter', $price_filter );
+	$defaults = array(
+		'woocommerce_price_filter'        => array( 'title' => __( 'Filter by Price', 'zita' ) ),
+		'woocommerce_product_categories'  => array(
+			'title'        => __( 'Categories', 'zita' ),
+			'hierarchical' => 1,
+			'count'        => 1,
+			'dropdown'     => 0,
+		),
+		'woocommerce_layered_nav_filters' => array( 'title' => __( 'Active Filters', 'zita' ) ),
+		'woocommerce_rating_filter'       => array( 'title' => __( 'Average Rating', 'zita' ) ),
+		'woocommerce_layered_nav'         => array(
+			'title'        => __( 'Filter by Color', 'zita' ),
+			'attribute'    => 'color',
+			'display_type' => 'list',
+			'query_type'   => 'or',
+		),
+	);
 
-        // Active Filters
-        $active_filters = get_option( 'widget_woocommerce_layered_nav_filters', array() );
-        $active_filters[1] = array( 'title' => 'Active Filters' );
-        update_option( 'widget_woocommerce_layered_nav_filters', $active_filters );
+	$widget_ids = array();
+	foreach ( $defaults as $id_base => $settings ) {
+		$instances            = (array) get_option( 'widget_' . $id_base, array() );
+		$numbers              = array_filter( array_keys( $instances ), 'is_int' );
+		$number               = $numbers ? max( $numbers ) + 1 : 1;
+		$instances[ $number ] = $settings;
+		if ( ! isset( $instances['_multiwidget'] ) ) {
+			$instances['_multiwidget'] = 1;
+		}
+		update_option( 'widget_' . $id_base, $instances );
+		$widget_ids[] = $id_base . '-' . $number;
+	}
 
-        // Rating
-        $rating_filter = get_option( 'widget_woocommerce_rating_filter', array() );
-        $rating_filter[1] = array( 'title' => 'Average Rating' );
-        update_option( 'widget_woocommerce_rating_filter', $rating_filter );
-
-        // Attribute Filter (Color)
-        $attribute_filter = get_option( 'widget_woocommerce_layered_nav', array() );
-        $attribute_filter[1] = array( 
-            'title' => 'Filter by Color',
-            'attribute' => 'color',
-            'display_type' => 'list',
-            'query_type' => 'or'
-        );
-        update_option( 'widget_woocommerce_layered_nav', $attribute_filter );
-
-         // Categories
-        $cat_filter = get_option( 'widget_woocommerce_product_categories', array() );
-        $cat_filter[1] = array( 
-            'title' => 'Categories', 
-            'hierarchical' => 1,
-            'count' => 1,
-            'dropdown' => 0
-        );
-        update_option( 'widget_woocommerce_product_categories', $cat_filter );
-    }
+	$sidebars_widgets['zita-woo-shop-sidebar'] = $widget_ids;
+	update_option( 'sidebars_widgets', $sidebars_widgets );
 }
-// Widgets init hone par check karega
 add_action( 'widgets_init', 'zita_default_zita_woo_sidebar_widgets', 99 );
+
+if ( ! function_exists( 'zita_admin_prompt' ) ) {
+	/**
+	 * Setup link shown in an empty header/footer area, only to users who can act on it.
+	 *
+	 * @since 1.8.0
+	 * @param string $screen Admin file, for example widgets.php.
+	 * @param string $label  Link text.
+	 */
+	function zita_admin_prompt( $screen, $label ) {
+		if ( current_user_can( 'edit_theme_options' ) ) {
+			printf( '<a href="%1$s">%2$s</a>', esc_url( admin_url( $screen ) ), esc_html( $label ) );
+		}
+	}
+}
+
+if ( ! function_exists( 'zita_strip_empty_css' ) ) {
+	/**
+	 * Remove declarations whose option is unset ("color:;", "border-radius:px;") and
+	 * the empty rules they leave behind.
+	 *
+	 * @since 1.8.0
+	 * @param string $css Generated CSS.
+	 * @return string
+	 */
+	function zita_strip_empty_css( $css ) {
+		$css      = preg_replace( '/\s+/', ' ', $css );
+		$stripped = preg_replace( '/(?<=[{;])\s*[a-z-]+\s*:\s*(?:px|%)?\s*(?:;|(?=\}))/', '', $css );
+		$stripped = preg_replace( '/[^{};]+\{[\s;]*\}/', '', (string) $stripped );
+		return is_string( $stripped ) ? trim( $stripped ) : $css;
+	}
+}

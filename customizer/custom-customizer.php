@@ -67,7 +67,9 @@ function zita_sanitize_color( $color ) {
 
     // By now we know the string is formatted as an rgba color so we need to further sanitize it.
     $color = str_replace( ' ', '', $color );
-    sscanf( $color, 'rgba(%d,%d,%d,%f)', $red, $green, $blue, $alpha );
+    if ( 4 !== sscanf( $color, 'rgba(%d,%d,%d,%f)', $red, $green, $blue, $alpha ) ) {
+        return '';
+    }
 
     return 'rgba('.$red.','.$green.','.$blue.','.$alpha.')';
 }
@@ -127,6 +129,9 @@ function zita_sanitize_number( $val, $setting ){
         }
 // MULTI-CHOICE
 function sanitize_multi_choices( $input, $setting ){
+      if ( ! is_array( $input ) ) {
+        return $setting->default;
+      }
 
       // Get list of choices from the control
       // associated with the setting.

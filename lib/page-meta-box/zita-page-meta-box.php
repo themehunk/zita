@@ -7,12 +7,10 @@ if ( ! function_exists( 'zita_admin_scripts' ) ) :
     /**
      * Enqueue scripts for admin page only: Theme info page
      */
-    function zita_admin_scripts( $hook ){
-            wp_enqueue_style( 'zita-admin-css', get_template_directory_uri() . '/css/admin.css' );
-            // Add recommend plugin css
-            wp_enqueue_script( 'updates' );
-            add_thickbox();
-       
+    function zita_admin_scripts( $hook ) {
+        if ( in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
+            wp_enqueue_style( 'zita-admin-css', get_template_directory_uri() . '/css/admin.css', array(), ZITA_THEME_VERSION );
+        }
     }
 endif;
 add_action( 'admin_enqueue_scripts', 'zita_admin_scripts' );
@@ -56,11 +54,11 @@ class zita_thMetaDataClass {
                     '<p class="post-attributes-setting">';
             switch ($field['type']) {
                 case 'text':
-                    echo '<input type="text" name="', esc_attr($field['id']), '" id="', esc_attr($field['id']), '" value="', $meta ? $meta : esc_attr($field['std']), '" size="30" style="width:97%" />',
+                    echo '<input type="text" name="', esc_attr($field['id']), '" id="', esc_attr($field['id']), '" value="', esc_attr( $meta ? $meta : $field['std'] ), '" size="30" style="width:97%" />',
                         '<br />', esc_html($field['desc']);
                     break;
                 case 'textarea':
-                    echo '<textarea name="', esc_attr($field['id']), '" id="', esc_attr($field['id']), '" cols="60" rows="4" style="width:97%">', $meta ? $meta : esc_html($field['std']), '</textarea>',
+                    echo '<textarea name="', esc_attr($field['id']), '" id="', esc_attr($field['id']), '" cols="60" rows="4" style="width:97%">', esc_textarea( $meta ? $meta : $field['std'] ), '</textarea>',
                         '<br />', esc_html($field['desc']);
                     break;
                 case 'select':
@@ -87,7 +85,7 @@ class zita_thMetaDataClass {
                     echo '<input type="checkbox" name="', esc_attr($field['id']), '" id="', esc_attr($field['id']), '"', $meta ? ' checked="checked"' : '', ' />'.esc_html($field['nameslug']);
                     break;
             }
-            echo     '<p>',
+            echo     '</p>',
                 '</div>';
             }
         }
@@ -98,7 +96,7 @@ class zita_thMetaDataClass {
     // Save data from meta box
     function save($post_id) {
         // verify nonce
-          if (!isset($_POST['th_dynamic_custom_box_nonce']) || !wp_verify_nonce($_POST['th_dynamic_custom_box_nonce'], basename(__FILE__))) {
+          if (!isset($_POST['th_dynamic_custom_box_nonce']) || !wp_verify_nonce( sanitize_key( $_POST['th_dynamic_custom_box_nonce'] ), basename( __FILE__ ) )) {
             return $post_id;
         }
  
@@ -108,7 +106,7 @@ class zita_thMetaDataClass {
         }
  
         // check permissions
-        if ('page' == $_POST['post_type']) {
+        if ( 'page' === get_post_type( $post_id ) ) {
             if (!current_user_can('edit_page', $post_id)) {
                 return $post_id;
             }
@@ -117,13 +115,26 @@ class zita_thMetaDataClass {
         }
  
         foreach ($this->_meta_box['fields'] as $field) {
+            if ( empty( $field['type'] ) ) {
+                continue; // Section label or an unset optional field.
+            }
             $old = get_post_meta($post_id, $field['id'], true);
-            $new = $_POST[$field['id']];
+            $new = isset( $_POST[ $field['id'] ] ) ? wp_unslash( $_POST[ $field['id'] ] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized per type below.
+            if ( 'checkbox' === $field['type'] ) {
+                $new = $new ? 'on' : '';
+            } elseif ( 'textarea' === $field['type'] ) {
+                $new = sanitize_textarea_field( $new );
+            } else {
+                $new = sanitize_text_field( $new );
+                if ( ! empty( $field['options'] ) && ! in_array( $new, wp_list_pluck( $field['options'], 'value' ), true ) ) {
+                    $new = '';
+                }
+            }
  
             if ($new && $new != $old) {
-                update_post_meta($post_id, $field['id'], $new);
+                update_post_meta( $post_id, $field['id'], wp_slash( $new ) );
             } elseif ('' == $new && $old) {
-                delete_post_meta($post_id, $field['id'], $old);
+                delete_post_meta( $post_id, $field['id'] );
             }
         }
     }

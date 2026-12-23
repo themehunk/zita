@@ -14,116 +14,84 @@ function removeLoader(){
     });  
   }
 }
-jQuery(window).on("load resize",function(e){
- if(jQuery(window).width()<='1024'){
-          jQuery('#zita-menu a,#zita-above-menu a,.menu-btn-btm a,#menu-all-pages a').attr("tabindex","-1");
-   }
- });
- // close-button-active
-        if(jQuery('body').hasClass('mobile-menu-active','mobile-above-menu-active','mobile-bottom-menu-active').length!=''){
-            jQuery('body').find('.sider').prepend('<div class="menu-close"><span tabindex="0" class="menu-close-btn"></span></div>');
-            jQuery('.menu-close-btn').removeAttr("href");
-            //Menu close
-            jQuery('.menu-close-btn,.zita-menu li a span.zita-menu-link').click(function(){
-            jQuery('body').removeClass('mobile-menu-active');
-            jQuery('body').removeClass('mobile-above-menu-active');
-            jQuery('body').removeClass('mobile-bottom-menu-active');
-            });
-            jQuery('.menu-close-btn,.zita-menu li a span.zita-menu-link').keypress(function(){
-            jQuery('body').removeClass('mobile-menu-active');
-            jQuery('body').removeClass('mobile-above-menu-active');
-            jQuery('body').removeClass('mobile-bottom-menu-active');
-            });
-            zitamenu.modalMenu.init();
-              // Esc key close menu
-            document.addEventListener( 'keydown', function( event ) {
-            if ( event.keyCode === 27 ) {
-              event.preventDefault();
-              document.querySelectorAll( '.mobile-menu-active' ).forEach( function( element ) {
-                jQuery('body').removeClass('mobile-menu-active');
-              }.bind( this ) );
-              document.querySelectorAll( '.mobile-above-menu-active' ).forEach( function( element ) {
-                jQuery('body').removeClass('mobile-above-menu-active');
-              }.bind( this ) );
-              document.querySelectorAll( '.mobile-bottom-menu-active' ).forEach( function( element ) {
-                jQuery('body').removeClass('mobile-bottom-menu-active');
-              }.bind( this ) );
+// Links of a closed mobile menu must not be reachable with the keyboard.
+var menuLinks = '#zita-menu a,#zita-above-menu a,#zita-bottom-menu a,#menu-all-pages a',
+    openClasses = 'mobile-menu-active mobile-above-menu-active mobile-bottom-menu-active',
+    $menuTrigger = null;
+function menuIsOpen(){
+    return jQuery('body').is('.mobile-menu-active,.mobile-above-menu-active,.mobile-bottom-menu-active');
+}
+jQuery(window).on("load resize",function(){
+    if(menuIsOpen()){
+        return;
+    }
+    if(jQuery(window).width()<=1024){
+        jQuery(menuLinks).attr("tabindex","-1");
+    }else{
+        jQuery(menuLinks).removeAttr("tabindex");
+    }
+});
+var closeLabel = window.zitaMenuL10n ? window.zitaMenuL10n.close : 'Close menu';
+jQuery('.sider').prepend(jQuery('<div class="menu-close"><span tabindex="0" role="button" class="menu-close-btn"></span></div>'));
+jQuery('.menu-close-btn').attr('aria-label', closeLabel);
+
+function closeMenu(){
+    if(!menuIsOpen()){
+        return;
+    }
+    jQuery('body').removeClass(openClasses);
+    if($menuTrigger){
+        $menuTrigger.trigger('focus');
+    }
+}
+jQuery('.menu-close-btn,.zita-menu li a span.zita-menu-link').on('click', closeMenu);
+jQuery('.menu-close-btn').on('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        closeMenu();
+    }
+});
+jQuery(document).on('keydown', function(e){
+    if(e.key === 'Escape' && menuIsOpen()){
+        e.preventDefault();
+        closeMenu();
+    }
+});
+// Keep the buttons' state in step however the menu gets closed (button, Escape, outside click, resize).
+if(window.MutationObserver){
+    new MutationObserver(function(){
+        if(!menuIsOpen()){
+            jQuery('.menu-btn[aria-expanded="true"]').not('#bar-menu-btn').attr('aria-expanded','false');
+            if(jQuery(window).width()<=1024){
+                jQuery(menuLinks).attr("tabindex","-1");
             }
-          }.bind( this ) );
-        //ToggleBtn above Click
-        jQuery('.menu-btn-abv').click(function (e){
-           e.preventDefault();
-           jQuery('.menu-btn-abv a').attr("tabindex","0");
-           jQuery('body').addClass('mobile-above-menu-active');
-           jQuery('#zita-above-menu').removeClass('hide-menu'); 
-           jQuery('.sider.above').removeClass('zita-menu-hide');
-           jQuery('.sider.main').addClass('zita-menu-hide');
-           jQuery('.sider.bottom').addClass('zita-menu-hide');    
-        });
-        jQuery('.menu-btn-abv').keypress(function (e){
-           e.preventDefault();
-           jQuery('.menu-btn-abv a').attr("tabindex","0");
-           jQuery('body').addClass('mobile-above-menu-active');
-           jQuery('#zita-above-menu').removeClass('hide-menu'); 
-           jQuery('.sider.above').removeClass('zita-menu-hide');
-           jQuery('.sider.main').addClass('zita-menu-hide');
-           jQuery('.sider.bottom').addClass('zita-menu-hide');    
-        });
-        //ToggleBtn main menu Click
-        jQuery('#menu-btn').click(function (e){
-           jQuery('#zita-menu a').attr("tabindex","0");
-           e.preventDefault();
-           jQuery('body').addClass('mobile-menu-active');
-           jQuery('#zita-menu').removeClass('hide-menu');
-           jQuery('.sider.above').addClass('zita-menu-hide');  
-           jQuery('.sider.main').removeClass('zita-menu-hide');   
-           jQuery('.sider.bottom').addClass('zita-menu-hide');  
-        });
-        jQuery('#menu-btn').keypress(function (e){
-          jQuery('#zita-menu a').attr("tabindex","0");
-           e.preventDefault();
-           jQuery('body').addClass('mobile-menu-active');
-           jQuery('#zita-menu').removeClass('hide-menu');
-           jQuery('.sider.above').addClass('zita-menu-hide');  
-           jQuery('.sider.main').removeClass('zita-menu-hide');   
-           jQuery('.sider.bottom').addClass('zita-menu-hide');  
-        });
-        //ToggleBtn bottom menu Click
-        jQuery('.menu-btn-btm').click(function (e){
-           e.preventDefault();
-           jQuery('.menu-btn-btm a').attr("tabindex","0");
-           jQuery('body').addClass('mobile-menu-active');
-           jQuery('#zita-bottom-menu').removeClass('hide-menu');
-           jQuery('.sider.bottom').removeClass('zita-menu-hide');  
-           jQuery('.sider.main').addClass('zita-menu-hide');
-           jQuery('.sider.above').addClass('zita-menu-hide');     
-        });
-        jQuery('.menu-btn-btm').keypress(function (e){
-           e.preventDefault();
-           jQuery('.menu-btn-btm a').attr("tabindex","0");
-           jQuery('body').addClass('mobile-menu-active');
-           jQuery('#zita-bottom-menu').removeClass('hide-menu');
-           jQuery('.sider.bottom').removeClass('zita-menu-hide');  
-           jQuery('.sider.main').addClass('zita-menu-hide');
-           jQuery('.sider.above').addClass('zita-menu-hide');     
-        });
-        // default page
-        jQuery('#menu-btn').click(function (e){
-           e.preventDefault();
-           jQuery('body').addClass('mobile-menu-active');
-           jQuery('#menu-all-pages').removeClass('hide-menu');  
-           jQuery('#menu-all-pages a').attr("tabindex","0");  
-        });
-        jQuery('#menu-btn').keypress(function (e){
-           e.preventDefault();
-           jQuery('body').addClass('mobile-menu-active');
-           jQuery('#menu-all-pages').removeClass('hide-menu'); 
-           jQuery('#menu-all-pages a').attr("tabindex","0");    
-        });
+        }
+    }).observe(document.body, {attributes:true, attributeFilter:['class']});
+}
+zitamenu.modalMenu.init();
 
-      
-
-      }
+function openMenu($button, position, bodyClass, menus){
+    $menuTrigger = $button;
+    jQuery('body').addClass(bodyClass);
+    jQuery(menus).removeClass('hide-menu').find('a').attr("tabindex","0");
+    jQuery('.sider.above,.sider.main,.sider.bottom').addClass('zita-menu-hide');
+    jQuery('.sider.'+position).removeClass('zita-menu-hide');
+    $button.attr('aria-expanded','true');
+    jQuery('.sider.'+position+' .menu-close-btn').first().trigger('focus');
+}
+// Buttons fire "click" for Enter and Space too.
+jQuery('.menu-btn-abv').on('click', function(e){
+    e.preventDefault();
+    openMenu(jQuery(this),'above','mobile-above-menu-active','#zita-above-menu');
+});
+jQuery('#menu-btn').on('click', function(e){
+    e.preventDefault();
+    openMenu(jQuery(this),'main','mobile-menu-active','#zita-menu,#menu-all-pages');
+});
+jQuery('.menu-btn-btm').on('click', function(e){
+    e.preventDefault();
+    openMenu(jQuery(this),'bottom','mobile-menu-active','#zita-bottom-menu');
+});
  // deafult menu
 jQuery(document).ready(function(){
              jQuery("#menu-all-pages.zita-menu").zitaResponsiveMenu({
@@ -166,116 +134,27 @@ jQuery(document).ready(function (){
              
          });
 //**********************/
-// header top search box
+// header and footer search boxes
 //**********************/
-jQuery(".top-header-col1 .search-btn").on("click", function(e){
-e.preventDefault();
-e.stopPropagation();
-if(jQuery(this).find(jQuery(".fa")).toggleClass('fa-search').toggleClass('fa-close')){
-jQuery(".top-header-col1 .searchfrom #searchform").slideToggle(300);
-};
-});
-jQuery(".top-header-col2 .search-btn").on("click", function(e){
-e.preventDefault();
-e.stopPropagation();
-if(jQuery(this).find(jQuery(".fa")).toggleClass('fa-search').toggleClass('fa-close')){
-jQuery(".top-header-col2 .searchfrom #searchform").slideToggle(300);
-};
-});
-jQuery(".top-header-col3 .search-btn").on("click", function(e){
-e.preventDefault();
-e.stopPropagation();
-if(jQuery(this).find(jQuery(".fa")).toggleClass('fa-search').toggleClass('fa-close')){
-jQuery(".top-header-col3 .searchfrom #searchform").slideToggle(300);
-};
-});
-/********************/
-// main header search
-/********************/
-jQuery(".menu-custom-search .search-btn").on("click", function(e){
-e.preventDefault();
-e.stopPropagation();
-if(jQuery(this).find(jQuery(".fa")).toggleClass('fa-search').toggleClass('fa-close')){
-jQuery(".menu-custom-search .searchfrom #searchform").slideToggle(300);
-};
-});
-//**********************/
-// header bottom search box
-//**********************/
-jQuery(".bottom-header-col1 .search-btn").on("click", function(e){
-e.preventDefault();
-e.stopPropagation();
-if(jQuery(this).find(jQuery(".fa")).toggleClass('fa-search').toggleClass('fa-close')){
-jQuery(".bottom-header-col1 .searchfrom #searchform").slideToggle(300);
-};
-});
-jQuery(".bottom-header-col2 .search-btn").on("click", function(e){
-e.preventDefault();
-e.stopPropagation();
-if(jQuery(this).find(jQuery(".fa")).toggleClass('fa-search').toggleClass('fa-close')){
-jQuery(".bottom-header-col2 .searchfrom #searchform").slideToggle(300);
-};
-});
-jQuery(".bottom-header-col3 .search-btn").on("click", function(e){
-e.preventDefault();
-e.stopPropagation();
-if(jQuery(this).find(jQuery(".fa")).toggleClass('fa-search').toggleClass('fa-close')){
-jQuery(".bottom-header-col3 .searchfrom #searchform").slideToggle(300);
-};
-});
-//**********************/
-// footer above search box
-//**********************/
-jQuery(".top-footer-col1 .search-btn").on("click", function(e){
-e.preventDefault();
-e.stopPropagation();
-if(jQuery(this).find(jQuery(".fa")).toggleClass('fa-search').toggleClass('fa-close')){
-jQuery(".top-footer-col1 .searchfrom #searchform").slideToggle(300);
-};
-});
-jQuery(".top-footer-col2 .search-btn").on("click", function(e){
-e.preventDefault();
-e.stopPropagation();
-if(jQuery(this).find(jQuery(".fa")).toggleClass('fa-search').toggleClass('fa-close')){
-jQuery(".top-footer-col2 .searchfrom #searchform").slideToggle(300);
-};
-});
-jQuery(".top-footer-col3 .search-btn").on("click", function(e){
-e.preventDefault();
-e.stopPropagation();
-if(jQuery(this).find(jQuery(".fa")).toggleClass('fa-search').toggleClass('fa-close')){
-jQuery(".top-footer-col3 .searchfrom #searchform").slideToggle(300);
-};
-});
-//**********************/
-// footer bottom search box
-//**********************/
-jQuery(".bottom-footer-col1 .search-btn").on("click", function(e){
-e.preventDefault();
-e.stopPropagation();
-if(jQuery(this).find(jQuery(".fa")).toggleClass('fa-search').toggleClass('fa-close')){
-jQuery(".bottom-footer-col1 .searchfrom #searchform").slideToggle(300);
-};
-});
-jQuery(".bottom-footer-col2 .search-btn").on("click", function(e){
-e.preventDefault();
-e.stopPropagation();
-if(jQuery(this).find(jQuery(".fa")).toggleClass('fa-search').toggleClass('fa-close')){
-jQuery(".bottom-footer-col2 .searchfrom #searchform").slideToggle(300);
-};
-});
-jQuery(".bottom-footer-col3 .search-btn").on("click", function(e){
-e.preventDefault();
-e.stopPropagation();
-if(jQuery(this).find(jQuery(".fa")).toggleClass('fa-search').toggleClass('fa-close')){
-jQuery(".bottom-footer-col3 .searchfrom #searchform").slideToggle(300);
-};
+jQuery(".searchfrom .search-btn").on("click", function(e){
+    e.preventDefault();
+    e.stopPropagation();
+    var $button = jQuery(this),
+        open = $button.attr('aria-expanded') !== 'true',
+        $form = $button.closest('.searchfrom').find('form');
+    $button.attr('aria-expanded', open ? 'true' : 'false');
+    $button.find('.fa').toggleClass('fa-search', !open).toggleClass('fa-close', open);
+    $form.stop(true, true).slideToggle(300, function(){
+        if(open){
+            $form.find('input[type="text"]').trigger('focus');
+        }
+    });
 });
 /*------------------------------------------------/*
 * masnory
 /*------------------------------------------------*/
 if( jQuery('.zta-masnory').length > 0 ){
-   jQuery(window).load(function(){
+   jQuery(window).on('load', function(){
    jQuery('.zta-masnory').masonry({
      itemSelector: '.post',
      isFitWidth:false,
@@ -294,7 +173,8 @@ if( jQuery('.zta-masnory').length > 0 ){
 /**************************************************/
 const $backtotop = jQuery("#back-to-top");
 if ($backtotop.length && $backtotop.val() === 'on'){
-  jQuery("body").prepend("<a id='move-to-top' class='animate' href='#'><i class='fa fa-angle-up'></i></a>"); 
+  jQuery("body").prepend("<a id='move-to-top' class='animate' href='#'><i class='fa fa-angle-up' aria-hidden='true'></i></a>");
+  jQuery('#move-to-top').attr('aria-label', window.zitaMenuL10n ? window.zitaMenuL10n.top : 'Back to top'); 
   var scrollDes = 'html,body';  
   /*Opera does a strange thing if we use 'html' and 'body' together so my solution is to do the UA sniffing thing*/
   if(navigator.userAgent.match(/opera/i)){
@@ -359,10 +239,10 @@ const $el = jQuery("#header-scroll-down-hide");
 if ($el.length && $el.val() === 'on') {
   var position = jQuery(window).scrollTop(); 
   var $headerBar = jQuery('header').height();
-  var $mainheader = jQuery('header.zta-main-stick-hdr .main-header').height(); 
- var $topheader = jQuery('header.zta-main-stick-hdr .top-header').height(); 
- var $bottomheader = jQuery('header.zta-main-stick-hdr .bottom-header').height();
- $tl$headerBar = $mainheader + $topheader +$bottomheader;
+  var $mainheader = jQuery('header.zta-main-stick-hdr .main-header').height() || 0;
+ var $topheader = jQuery('header.zta-main-stick-hdr .top-header').height() || 0;
+ var $bottomheader = jQuery('header.zta-main-stick-hdr .bottom-header').height() || 0;
+ var $tl$headerBar = $mainheader + $topheader +$bottomheader;
 // should start at 0
 jQuery(window).scroll(function() {
     var scroll = jQuery(window).scrollTop();
@@ -387,10 +267,10 @@ jQuery(window).scroll(function() {
 }else{
 jQuery(document).on("scroll", function(){
 var $headerBar = jQuery('header').height();
-var $mainheader = jQuery('header.zta-main-stick-hdr .main-header').height(); 
-var $topheader = jQuery('header.zta-main-stick-hdr .top-header').height(); 
-var $bottomheader = jQuery('header.zta-main-stick-hdr .bottom-header').height(); 
-$tl$headerBar = $mainheader + $topheader +$bottomheader;
+var $mainheader = jQuery('header.zta-main-stick-hdr .main-header').height() || 0;
+var $topheader = jQuery('header.zta-main-stick-hdr .top-header').height() || 0;
+var $bottomheader = jQuery('header.zta-main-stick-hdr .bottom-header').height() || 0;
+ var $tl$headerBar = $mainheader + $topheader +$bottomheader;
 var $totalheaderBar = $headerBar + 20;
   if(jQuery(document).scrollTop() > $totalheaderBar){
       jQuery("header.zta-above-stick-hdr,header.zta-main-stick-hdr,header.zta-bottom-stick-hdr").addClass("shrink");
@@ -438,21 +318,18 @@ zitamenu.modalMenu = {
   keepFocusInModal: function() {
     var _doc = document;
     _doc.addEventListener( 'keydown', function( event ) {
-      var toggleTarget, modal, selectors, elements, menuType, bottomMenu, activeEl, lastEl, firstEl, tabKey, shiftKey,
-        toggleTarget = '.sider';
-        if(jQuery('.mobile-menu-active').length!=''){
-        selectors = 'a';
-        modal = _doc.querySelector( toggleTarget );
-        elements = modal.querySelectorAll( selectors );
-        elements = Array.prototype.slice.call( elements );
-        if ( '.sider' === toggleTarget ) {
-          menuType = window.matchMedia( '(min-width: 1024px)' ).matches;
-          menuType = menuType ? '.expanded-menu' : '.zita-menu';
-          elements = elements.filter( function( element ) {
-            return null !== element.closest( menuType ) && null !== element.offsetParent;
-          } );
-
-          elements.unshift( _doc.querySelector( '.menu-close-btn' ) );
+      var modal, elements, activeEl, lastEl, firstEl, tabKey, shiftKey;
+        if( jQuery('body').is('.mobile-menu-active,.mobile-above-menu-active,.mobile-bottom-menu-active') ){
+        modal = _doc.querySelector( '.sider:not(.zita-menu-hide)' );
+        if ( ! modal ) {
+          return;
+        }
+        // Everything reachable inside the open panel, in document order.
+        elements = Array.prototype.slice.call( modal.querySelectorAll( 'a, button, input, [tabindex="0"]' ) ).filter( function( element ) {
+          return element.tabIndex >= 0 && element.getClientRects().length > 0;
+        } );
+        if ( ! elements.length ) {
+          return;
         }
 
         lastEl = elements[ elements.length - 1 ];

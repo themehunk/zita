@@ -16,7 +16,7 @@
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="profile" href="http://gmpg.org/xfn/11">
+	<link rel="profile" href="https://gmpg.org/xfn/11">
 	<?php if ( is_singular() && pings_open( get_queried_object() ) ) : ?>
 	<link rel="pingback" href="<?php bloginfo( 'pingback_url' ); ?>">
 	<?php endif; ?>
@@ -46,18 +46,17 @@ $zita_container_site_layout = get_theme_mod('zita_container_site_layout','fullwi
 <?php do_action( 'zita_header'); ?> 
 <?php do_action( 'zita_after_header' ); ?>
 <?php
-//Page Header 
-if ( isset($post->ID) ) {
-$id=$post->ID;
-$zita_disable_page_header_dyn = get_post_meta($id, 'zita_disable_page_header_dyn', true );
-$zita_page_header_enable = get_theme_mod('zita_page_header_enable',false);
-
-if ($zita_page_header_enable == '1' && $zita_disable_page_header_dyn !=='on') {
-zita_page_header_markup($id);
-}
-}
-else{ ?>
+//Page Header
+if ( get_theme_mod( 'zita_page_header_enable', false ) ) {
+	if ( isset( $post->ID ) ) {
+		if ( 'on' !== get_post_meta( $post->ID, 'zita_disable_page_header_dyn', true ) ) {
+			zita_page_header_markup( $post->ID );
+		}
+	} else {
+		?>
 	<div class="zita-pageheader">
 		<?php zita_page_header_image_for_archive(); ?>
 	</div>
-<?php }
+		<?php
+	}
+}

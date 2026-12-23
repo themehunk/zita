@@ -1,78 +1,64 @@
-/* Ajax functions */
-jQuery(document).ready(function($){
-        //find scroll position
-        //init
- if(jQuery('#loadMore').length!='') {      
-        var that    = jQuery('#loadMore');
-        var page    = that.data('page');
-        var count   = 2;
-        var ppp     = that.data('ppp');
-        var total   = that.data('total');
-        var cat     = that.data('catslug');
-        var author  = that.data('authorid');
-        var year    = that.data('year');
-        var month   = that.data('month');
-        var ajaxurl = that.data('url');
-        jQuery(window).scroll(function(){
-        if (jQuery(window).scrollTop() == jQuery(document).height() - jQuery(window).height()){
-        if (count > total){
-              return false;
-           }else{
-               loadScrolling(count,ppp,ajaxurl);
-           }
-           count++;
-          }
-       });
-function loadScrolling(page,ppp,ajaxurl){
-jQuery('.inifiniteLoader').show('fast');
-if( jQuery('.zta-masnory').length > 0 ){
-  $container = jQuery('.zta-masnory');
-  $container.imagesLoaded(function(){ 
-  $container.masonry({
-        itemSelector: '.post',
-        percentPosition:true,
-        isFitWidth: true,
-    });
-  });  
-}
-jQuery.ajax({  
-            url: ajaxurl,
-            type: 'POST',
-            data: {
-                offset:(page * ppp),
-                paged: page,
-                ppp: ppp,
-                catslug: cat,
-                authorid: author,
-                yearid: year,
-                monthid: month,
-                action:'zita_ajax_script_load_more',
-                security: my_ajax_object.ajax_nonce //
-            },
-    }).success( function(response){ 
-      
-if (response == 0){
-jQuery('.scroll-error').append('<div id="no-more" class="text-center"><p>No more posts to load.</p></div>');
-jQuery('.inifiniteLoader').hide('1000');
-}else{
- page++;
-if( jQuery('.zta-masnory').length > 0 ){
-   jQuery('.zta-masnory').append(response).each(function(){
-      jQuery('.zta-masnory').masonry('reloadItems',true);
-          jQuery(window).resize(function (){
-             jQuery('.zta-masnory').masonry('bindResize')
-               });
-           });
-      jQuery('.zta-masnory').imagesLoaded(function(){ 
-         jQuery('.zta-masnory').masonry();
-           });
-         }else{
-             jQuery("#main .main-content-row").append(response); // CHANGE THIS!
-        }
-}
-jQuery('.inifiniteLoader').hide('1000');
-});
-return false;
-}
-}
-});
+/* Infinite scroll */
+jQuery( function ( $ ) {
+	var $source = $( '#loadMore' );
+	if ( ! $source.length ) {
+		return;
+	}
+	var next = 2,
+		total = parseInt( $source.data( 'total' ), 10 ) || 0,
+		busy = false,
+		$loader = $( '.inifiniteLoader' ),
+		$masonry = $( '.zta-masnory' );
+
+	function finish() {
+		$( window ).off( 'scroll.zitaInfinite' );
+		$( '.scroll-error' ).html( $( '<p id="no-more" class="text-center" role="status">' ).text( my_ajax_object.no_more ) );
+	}
+
+	function load() {
+		busy = true;
+		$loader.show();
+		$.ajax( {
+			url: $source.data( 'url' ),
+			type: 'POST',
+			data: {
+				action: 'zita_ajax_script_load_more',
+				security: my_ajax_object.ajax_nonce,
+				paged: next,
+				catid: $source.data( 'catid' ),
+				tagid: $source.data( 'tagid' ),
+				authorid: $source.data( 'authorid' ),
+				yearid: $source.data( 'year' ),
+				monthid: $source.data( 'month' ),
+				dayid: $source.data( 'day' ),
+				search: $source.attr( 'data-search' )
+			}
+		} ).done( function ( response ) {
+			var $posts = $( $.parseHTML( $.trim( response ) ) );
+			next++;
+			if ( $masonry.length && $.fn.masonry ) {
+				$masonry.append( $posts ).masonry( 'appended', $posts );
+			} else {
+				$( '#main .main-content-row' ).append( $posts );
+			}
+			if ( next > total ) {
+				finish();
+			}
+			busy = false;
+		} ).fail( function () {
+			// Stop instead of repeating a failing request on every scroll event.
+			$( window ).off( 'scroll.zitaInfinite' );
+		} ).always( function () {
+			$loader.hide();
+		} );
+	}
+
+	if ( total > 1 ) {
+		$( window ).on( 'scroll.zitaInfinite', function () {
+			var remaining = document.documentElement.scrollHeight - window.innerHeight - window.pageYOffset;
+			if ( ! busy && next <= total && remaining < 200 ) {
+				load();
+			}
+		} );
+	}
+} );

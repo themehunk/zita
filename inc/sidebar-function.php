@@ -52,3 +52,27 @@ if($page_post_meta_set=='default' || $page_post_meta_set==''){
    }
  }
 }
+
+if ( ! function_exists( 'zita_woo_sidebar_layout' ) ) {
+	/**
+	 * Sidebar layout for shop, product archive and product pages.
+	 *
+	 * Only an explicit choice (page setting, or the WooCommerce sidebar option) adds a
+	 * sidebar. Otherwise the content uses the full width.
+	 *
+	 * @since 1.8.0
+	 * @param string $page_setting Value of the zita_sidebar_dyn post meta.
+	 * @return string left, right or no-sidebar.
+	 */
+	function zita_woo_sidebar_layout( $page_setting = '' ) {
+		$choices = array( 'left', 'right', 'no-sidebar' );
+		$layout  = 'no-sidebar';
+		if ( in_array( $page_setting, $choices, true ) ) {
+			$layout = $page_setting;
+		} elseif ( ! is_product() || ! get_theme_mod( 'zita_single_sidebar_disable', true ) ) {
+			$option = get_theme_mod( 'zita_sidebar_woo_layout', 'default' );
+			$layout = in_array( $option, $choices, true ) ? $option : 'no-sidebar';
+		}
+		return apply_filters( 'zita_sidebar_layout', $layout, '' );
+	}
+}

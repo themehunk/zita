@@ -139,7 +139,7 @@ if ( ! function_exists( 'zita_post_author' ) ){
 
 		$byline = sprintf(
 			esc_html( '%s' ),
-			'<a class="url fn n" title="View all posts by ' . esc_attr( get_the_author() ) . '" href="' . esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ) . '" rel="author" itemprop="url"> <span class="author-name" itemprop="name">' . esc_html( get_the_author() ) . '</span> </a>'
+			'<a class="url fn n" title="' . esc_attr( sprintf( /* translators: %s: author name */ __( 'View all posts by %s', 'zita' ), get_the_author() ) ) . '" href="' . esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ) . '" rel="author" itemprop="url"> <span class="author-name" itemprop="name">' . esc_html( get_the_author() ) . '</span> </a>'
 		);
 
 		$output .= '<span class="posted-by vcard author" itemtype="https://schema.org/Person" itemscope="itemscope" itemprop="author"> ' . $byline . '</span>';
@@ -153,7 +153,7 @@ if ( ! function_exists( 'zita_post_author' ) ){
 		 * @param string $text default read more text.
 		 * @return string read more text
 		 */
-		function read_more_text( $text ) {
+		function zita_read_more_text( $text ) {
 
 			$read_more = get_theme_mod( 'zita_blog_read_more_txt' );
 
@@ -163,7 +163,7 @@ if ( ! function_exists( 'zita_post_author' ) ){
 
 			return $text;
 		}
-      add_filter( 'zita_post_read_more', 'read_more_text');
+      add_filter( 'zita_post_read_more', 'zita_read_more_text');
 /**
  * Function to get Read More Link of Post
  *
@@ -190,7 +190,7 @@ if ( ! function_exists( 'zita_post_link' ) ) {
 
 		$post_link = sprintf(
 			esc_html( '%s' ),
-			'<a class="' . implode( ' ', $read_more_classes ) . '" href="' . esc_url( get_permalink() ) . '"> ' . the_title( '<span class="screen-reader-text">', '</span>', false ) . $read_more_text . '</a>'
+			'<a class="' . esc_attr( implode( ' ', $read_more_classes ) ) . '" href="' . esc_url( get_permalink() ) . '"> ' . the_title( '<span class="screen-reader-text">', '</span>', false ) . wp_kses_post( $read_more_text ) . '</a>'
 		);
 
 		$output = '<p class="read-more"> ' . $post_link . '</p>';
@@ -335,7 +335,7 @@ if ( ! function_exists( 'zita_blog_get_post_meta' ) ){
 			$excerpt_length = (string) get_theme_mod( 'zita_blog_expt_length' );
 
 			if ( '' != $excerpt_length ) {
-				$length = $excerpt_length;
+				$length = absint( $excerpt_length );
 			}
 			return $length;
 		}
@@ -373,12 +373,14 @@ if ( ! function_exists( 'zita_the_excerpt' ) ){
 		if ( 'full' == $excerpt_type ){
 			the_content();
 		} elseif('excerpt' == $excerpt_type ){
-			the_excerpt();
-			if(get_theme_mod('zita_main_read_more_btn_excert_optional')){
-			    echo zita_post_link();
-		    }else{
-               add_filter( 'excerpt_more', 'zita_post_link', 1 );
-		    }
+			if ( get_theme_mod( 'zita_main_read_more_btn_excert_optional' ) ) {
+				the_excerpt();
+				echo zita_post_link(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in zita_post_link().
+			} else {
+				add_filter( 'excerpt_more', 'zita_post_link', 1 );
+				the_excerpt();
+				remove_filter( 'excerpt_more', 'zita_post_link', 1 );
+			}
 		} else {
           return false;
 		}?>
@@ -560,7 +562,7 @@ function zita_before_blog_feature_img_markup(){?>
 <?php echo apply_filters( 'zita_post_date_box','');?>
 <?php if ((function_exists('has_post_thumbnail')) && (has_post_thumbnail())){?>
 	    <div class="post-img">
-			<a href="<?php the_permalink() ?>"> <?php wp_kses_post(the_post_thumbnail('post_thumbnail_loop')); ?></a>
+			<a href="<?php the_permalink(); ?>" aria-label="<?php the_title_attribute(); ?>"> <?php the_post_thumbnail( 'post_thumbnail_loop' ); ?></a>
 		</div> 		
 		<?php } ?> 
  </div> 

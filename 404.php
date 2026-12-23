@@ -16,8 +16,8 @@ $zita_containerpage     = get_theme_mod('zita_containerpage','');?>
           <article id="error-404" class="zita-article">
 			<div class="error-404 not-found">
 				<div class="error-heading">
-					<h2><?php esc_html_e( '404', 'zita' ); ?></h2>
-					<h3><?php esc_html_e( 'Oops! That page can&rsquo;t be found.', 'zita' ); ?></h3>
+					<h1><?php esc_html_e( '404', 'zita' ); ?></h1>
+					<h2><?php esc_html_e( 'Oops! That page can&rsquo;t be found.', 'zita' ); ?></h2>
 				</div><!-- .error-heading -->
 
 				<div class="page-content">
